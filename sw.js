@@ -1,5 +1,5 @@
 /* 每次改动内容，把这个版本号 +1 */
-const CACHE = "magic-theatre-v1";
+const CACHE = "magic-theatre-v2";
 
 const CORE = [
   "./",
