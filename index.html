@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ff8fb1">
+<meta name="theme-color" content="#f2a7c3">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<title>My Playlist</title>
+<title>仙境 · Fairyland</title>
 <style>
 :root{
-  --pink:#ff8fb1; --pink-dark:#f4688f; --pink-deep:#e14e78;
-  --pink-soft:#fff7fa; --pink-line:#ffd8e4; --pink-pale:#ffedf3;
-  --ink:#3a3338;
+  --moon:#fdfbff; --pearl:#f7f2fb;
+  --rose:#f2a7c3; --rose-deep:#e07aa4;
+  --lilac:#c9b6e4; --lilac-soft:#f3edfa; --line:#e9ddf2;
+  --plum:#3b3145; --plum-soft:#8d7f9b;
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -20,238 +21,252 @@ body{
   font-family:system-ui,"HarmonyOS Sans",sans-serif;
   margin:0 auto;max-width:1180px;
   padding:clamp(18px,3.2vw,40px) clamp(16px,3.6vw,48px) clamp(32px,5vw,64px);
-  background:#fff;color:var(--ink);
-  line-height:1.55;-webkit-font-smoothing:antialiased;
-  -webkit-tap-highlight-color:transparent;
-  background-image:radial-gradient(circle,#ffeef4 1px,transparent 1.4px);
-  background-size:22px 22px;
+  background:var(--moon);color:var(--plum);line-height:1.58;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  background-image:
+    radial-gradient(circle,#efe7f8 1.2px,transparent 1.4px),
+    radial-gradient(circle,#f9e9f2 1.9px,transparent 2.1px);
+  background-size:27px 27px,63px 63px;
+  background-position:0 0,14px 19px;
   background-attachment:fixed;
 }
+
+.serif{font-family:Georgia,"Times New Roman",serif;font-style:italic}
 
 /* ============ 按钮 ============ */
 button{
   padding:10px 18px;font-size:14px;font-weight:600;
-  border-radius:999px;border:1.5px solid var(--pink-line);
-  background:#fff;color:var(--pink-dark);
-  cursor:pointer;transition:background .15s ease,border-color .15s ease,
-    transform .12s ease,box-shadow .15s ease;
+  border-radius:999px;border:1.5px solid var(--line);
+  background:#fff;color:var(--rose-deep);cursor:pointer;
+  transition:background .15s,border-color .15s,transform .12s,box-shadow .15s;
   font-family:inherit;letter-spacing:.3px;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
 }
-button:hover{background:var(--pink-soft);border-color:var(--pink);
-  box-shadow:0 3px 12px rgba(255,143,177,.22)}
+button:hover{background:var(--lilac-soft);border-color:var(--lilac);
+  box-shadow:0 3px 12px rgba(201,182,228,.3)}
 button:active{transform:scale(.96)}
-button.main{background:var(--pink);border-color:var(--pink);color:#fff;
-  box-shadow:0 5px 16px rgba(255,143,177,.45)}
-button.main:hover{background:var(--pink-dark);border-color:var(--pink-dark)}
-.switchbtn{background:var(--pink-soft);color:var(--pink-deep);font-weight:700}
+button.main{background:var(--rose);border-color:var(--rose);color:#fff;
+  box-shadow:0 5px 16px rgba(242,167,195,.45)}
+button.main:hover{background:var(--rose-deep);border-color:var(--rose-deep)}
+.switchbtn{background:var(--lilac-soft);color:var(--rose-deep)}
 
-.orn{display:flex;align-items:center;gap:10px;color:var(--pink)}
+/* ============ 花饰 ============ */
+.orn{display:flex;align-items:center;gap:10px;color:var(--lilac)}
 .orn span{flex:1;height:1px;
-  background:linear-gradient(to right,transparent,var(--pink-line),transparent)}
+  background:linear-gradient(to right,transparent,var(--line),transparent)}
 
 /* ============ 工具栏 ============ */
-#bar,#vbar{
+#n-bar,#s-bar,#v-bar{
   display:flex;gap:10px;align-items:center;flex-wrap:wrap;
-  padding:18px 20px;margin-bottom:16px;
-  background:#fff;border:1.5px solid var(--pink-line);
-  border-radius:20px;position:relative;
-  box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--pink-pale),
-             0 8px 26px rgba(255,143,177,.14);
+  padding:18px 20px;margin-bottom:16px;background:#fff;
+  border:1.5px solid var(--line);border-radius:20px;position:relative;
+  box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--lilac-soft),
+             0 8px 26px rgba(201,182,228,.18);
 }
-#bar::before,#vbar::before{
+#n-bar::before,#s-bar::before,#v-bar::before{
   content:"";position:absolute;top:0;left:24px;right:24px;height:3px;
-  border-radius:0 0 4px 4px;
-  background:linear-gradient(to right,var(--pink-line),var(--pink),var(--pink-line));
-  opacity:.7;
+  border-radius:0 0 4px 4px;opacity:.75;
+  background:linear-gradient(to right,var(--line),var(--rose),var(--line));
 }
-#bar label,#vbar label{font-size:14px;display:flex;align-items:center;gap:7px;color:var(--ink)}
-#bar .wide input[type=range],#vbar .wide input[type=range]{flex:1;width:auto;min-width:80px}
+#n-bar label,#s-bar label,#v-bar label{
+  font-size:14px;display:flex;align-items:center;gap:7px;color:var(--plum)}
+#n-bar .wide input[type=range],#s-bar .wide input[type=range],
+#v-bar .wide input[type=range]{flex:1;width:auto;min-width:80px}
 
-#drophint,#vdrophint{
-  flex:1 1 100%;
-  border:1.5px dashed var(--pink-line);border-radius:14px;
-  background:var(--pink-soft);padding:9px 14px;text-align:center;
-  font-size:12.5px;color:var(--pink-dark);letter-spacing:.3px;
-  transition:all .15s ease;
+#n-drophint,#s-drophint,#v-drophint{
+  flex:1 1 100%;border:1.5px dashed var(--line);border-radius:14px;
+  background:var(--pearl);padding:10px 14px;text-align:center;
+  font-size:12.5px;color:var(--rose-deep);letter-spacing:.3px;
+  transition:all .15s ease;line-height:1.7;
 }
-#drophint.hot,#vdrophint.hot{
-  border-color:var(--pink);background:#ffe8f0;color:var(--pink-deep);
-  box-shadow:inset 0 0 0 3px rgba(255,143,177,.15);
+#n-drophint.hot,#s-drophint.hot,#v-drophint.hot{
+  border-color:var(--rose);background:#fdeef4;color:var(--rose-deep);
+  box-shadow:inset 0 0 0 3px rgba(242,167,195,.18);
+}
+#n-drophint .en,#s-drophint .en,#v-drophint .en{
+  display:block;font-size:11px;color:var(--plum-soft);margin-top:2px;
+  font-family:Georgia,serif;font-style:italic;letter-spacing:.4px;
 }
 
-/* ============ 圆形小按钮 ============ */
+/* ============ 圆形按钮 ============ */
 .pbtn,.lk,.dl,.vup,.vdn{
   width:38px;height:38px;min-width:38px;padding:0;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:50%;background:#fff;border:1.5px solid var(--pink-line);
-  color:var(--pink-dark);transition:all .15s ease;flex:none;gap:0;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:#fff;border:1.5px solid var(--line);color:var(--rose-deep);
+  transition:all .15s ease;flex:none;gap:0;
 }
 .lk,.dl,.vup,.vdn{width:32px;height:32px;min-width:32px}
 .pbtn svg,.lk svg,.dl svg,.vup svg,.vdn svg{display:block}
-.pbtn:hover{background:var(--pink);border-color:var(--pink);color:#fff;
-  transform:scale(1.08);box-shadow:0 3px 10px rgba(255,143,177,.45)}
-.lk.on{background:var(--pink);border-color:var(--pink);color:#fff}
-.lk.on:hover{background:var(--pink-dark);border-color:var(--pink-dark)}
-.dl:hover{background:#fff0f2;border-color:#ffb3c2;color:#e8355f}
-.vup:hover,.vdn:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.pbtn:hover{background:var(--rose);border-color:var(--rose);color:#fff;
+  transform:scale(1.08);box-shadow:0 3px 10px rgba(242,167,195,.45)}
+.lk.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.dl:hover{background:#fdeef4;border-color:var(--rose);color:var(--rose-deep)}
+.vup:hover,.vdn:hover{background:var(--rose);border-color:var(--rose);color:#fff}
 .vup:disabled,.vdn:disabled,.dl:disabled{
-  opacity:.3;cursor:not-allowed;background:#fff;color:var(--pink-dark);
-  border-color:var(--pink-line);transform:none;box-shadow:none;
-}
-#lockall.on,#vlock.on{background:var(--pink);border-color:var(--pink);color:#fff}
+  opacity:.3;cursor:not-allowed;background:#fff;color:var(--rose-deep);
+  border-color:var(--line);transform:none;box-shadow:none}
+#n-lock.on,#s-lock.on,#v-lock.on{
+  background:var(--rose);border-color:var(--rose);color:#fff}
 
 button.q5{
   padding:6px 9px;font-size:12px;font-weight:700;line-height:1;
   min-width:46px;border-radius:999px;background:#fff;
-  color:var(--pink-dark);border:1.5px solid var(--pink-line);flex:none;
+  color:var(--rose-deep);border:1.5px solid var(--line);flex:none;
 }
-button.q5:hover{background:var(--pink-soft);border-color:var(--pink)}
+button.q5:hover{background:var(--lilac-soft);border-color:var(--lilac)}
 
 /* ============ 面板 ============ */
-#cfgbox,#vcfgbox{
-  margin-bottom:16px;padding:16px 18px;
-  border:1.5px solid var(--pink-line);border-radius:16px;background:#fff;
-  box-shadow:0 0 0 3.5px var(--pink-pale),0 4px 18px rgba(255,143,177,.1);
+#n-cfgbox,#s-cfgbox,#v-cfgbox{
+  margin-bottom:16px;padding:16px 18px;border:1.5px solid var(--line);
+  border-radius:16px;background:#fff;
+  box-shadow:0 0 0 3.5px var(--lilac-soft),0 4px 18px rgba(201,182,228,.14);
 }
 .cfghd{display:flex;justify-content:space-between;align-items:center;
-  font-size:13.5px;font-weight:700;color:var(--pink-deep);
-  margin-bottom:12px;letter-spacing:.5px}
-.cfghd button{padding:6px 14px;font-size:12.5px}
-#cfgbox textarea,#vcfgbox textarea{
-  width:100%;height:96px;margin:0;background:var(--pink-soft);color:var(--ink);
-  border:1.5px solid var(--pink-line);border-radius:12px;
-  padding:11px;font-size:12px;font-family:ui-monospace,Consolas,monospace;
-  resize:vertical;
+  font-size:13.5px;font-weight:700;color:var(--rose-deep);
+  margin-bottom:12px;letter-spacing:.4px;line-height:1.6}
+.cfghd .en{display:block;font-size:11px;color:var(--plum-soft);
+  font-family:Georgia,serif;font-style:italic;font-weight:400;letter-spacing:.4px}
+.cfghd button{padding:6px 14px;font-size:12.5px;flex:none}
+#n-cfg,#s-cfg,#v-cfg{
+  width:100%;height:96px;margin:0;background:var(--pearl);color:var(--plum);
+  border:1.5px solid var(--line);border-radius:12px;padding:11px;
+  font-size:12px;font-family:ui-monospace,Consolas,monospace;resize:vertical;
 }
-#cfgbox textarea:focus,#vcfgbox textarea:focus{
-  outline:none;border-color:var(--pink);background:#fff}
+#n-cfg:focus,#s-cfg:focus,#v-cfg:focus{
+  outline:none;border-color:var(--rose);background:#fff}
 .cfgft{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 .cfgft button{font-size:13px;padding:8px 16px}
 
 /* ============ 列表 ============ */
-#list,#vlist{margin-top:6px}
+#n-list,#s-list,#v-list{margin-top:6px}
 .row{
   display:grid;grid-template-columns:22px minmax(0,1fr) 38px 132px 50px 46px 32px 32px;
   gap:12px;align-items:center;padding:12px 14px;
-  border:1.5px solid transparent;border-bottom-color:#fdeef3;
-  border-radius:12px;transition:background .12s ease,border-color .12s ease;
+  border:1.5px solid transparent;border-bottom-color:var(--pearl);
+  border-radius:12px;transition:background .12s,border-color .12s;
 }
-.row:hover{background:var(--pink-soft);border-color:var(--pink-line)}
+.row:hover{background:var(--pearl);border-color:var(--line)}
 .name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
-  font-size:14.5px;color:var(--ink)}
+  font-size:14.5px;color:var(--plum)}
 
 .vrow{
   display:grid;grid-template-columns:34px minmax(0,1fr) 32px 32px 132px 50px 46px 32px;
   gap:10px;align-items:center;padding:12px 14px;
-  border:1.5px solid transparent;border-bottom-color:#fdeef3;
-  border-radius:12px;transition:background .12s ease,border-color .12s ease;
+  border:1.5px solid transparent;border-bottom-color:var(--pearl);
+  border-radius:12px;transition:background .12s,border-color .12s;
 }
-.vrow:hover{background:var(--pink-soft);border-color:var(--pink-line)}
-.vidx{font-size:12px;font-weight:700;color:var(--pink-dark);
-  font-family:ui-monospace,Consolas,monospace;
-  background:var(--pink-pale);border-radius:50%;width:24px;height:24px;
-  line-height:24px;text-align:center;justify-self:center}
+.vrow:hover{background:var(--pearl);border-color:var(--line)}
+.vidx{font-size:12px;font-weight:700;color:var(--rose-deep);
+  font-family:ui-monospace,Consolas,monospace;background:var(--lilac-soft);
+  border-radius:50%;width:24px;height:24px;line-height:24px;
+  text-align:center;justify-self:center}
 
 /* ============ 空状态 ============ */
-.empty{text-align:center;padding:46px 20px;color:#c9b6bd;
-  font-size:13.5px;letter-spacing:.4px}
-.empty .orn{max-width:220px;margin:0 auto 18px}
-.empty .big{font-size:15px;color:var(--pink-dark);margin-bottom:6px;
-  letter-spacing:.6px}
-.empty .en{font-style:italic;font-size:12px;color:#d3c2c9;
-  font-family:Georgia,"Times New Roman",serif;letter-spacing:.5px}
+.empty{text-align:center;padding:48px 20px;color:var(--plum-soft)}
+.empty .orn{max-width:240px;margin:0 auto 20px}
+.empty .quote{font-size:15px;color:var(--rose-deep);line-height:1.85;
+  font-family:Georgia,"Times New Roman",serif;font-style:italic;
+  margin-bottom:8px;letter-spacing:.3px}
+.empty .trans{font-size:12.5px;color:#a495b0;margin-bottom:14px;
+  letter-spacing:.4px}
+.empty .note{font-size:12px;color:#b8aac4;letter-spacing:.5px;line-height:1.8}
 
-/* ============ 视频播放区 ============ */
-#vstage{display:none;margin-bottom:16px;background:#141414;
+/* ============ 视频舞台 ============ */
+#v-stage{display:none;margin-bottom:16px;background:#171320;
   border-radius:18px;overflow:hidden;
-  box-shadow:0 0 0 4px var(--pink-pale),0 10px 30px rgba(0,0,0,.18)}
-#vstage.on{display:block}
-#vplayer{width:100%;max-height:54vh;display:block;background:#000}
-#vnow{font-size:13px;font-weight:600;color:var(--pink-deep);
-  background:var(--pink-soft);padding:11px 16px;letter-spacing:.3px;
+  box-shadow:0 0 0 4px var(--lilac-soft),0 10px 30px rgba(59,49,69,.22)}
+#v-stage.on{display:block}
+#v-player{width:100%;max-height:54vh;display:block;background:#000}
+#v-now{font-size:13px;font-weight:600;color:var(--rose-deep);
+  background:var(--pearl);padding:11px 16px;letter-spacing:.3px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-now .en{font-family:Georgia,serif;font-style:italic;font-weight:400;
+  color:var(--plum-soft);font-size:11px;margin-left:8px}
 
-/* ============ 表单控件 ============ */
-input[type=checkbox]{accent-color:var(--pink);width:18px;height:18px;
+/* ============ 表单 ============ */
+input[type=checkbox]{accent-color:var(--rose);width:18px;height:18px;
   cursor:pointer;flex:none}
 input[type=range]{
   -webkit-appearance:none;appearance:none;width:132px;height:8px;
-  border-radius:999px;background:#f3f0f1;outline:none;cursor:pointer;flex:none;
-}
+  border-radius:999px;background:#f1ecf7;outline:none;cursor:pointer;flex:none}
 input[type=range]::-webkit-slider-thumb{
   -webkit-appearance:none;width:19px;height:19px;border-radius:50%;
-  background:#fff;border:3px solid var(--pink);cursor:pointer;
-  box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  background:#fff;border:3px solid var(--rose);cursor:pointer;
+  box-shadow:0 2px 6px rgba(59,49,69,.16)}
 input[type=range]::-moz-range-thumb{
   width:14px;height:14px;border-radius:50%;background:#fff;
-  border:3px solid var(--pink);cursor:pointer}
+  border:3px solid var(--rose);cursor:pointer}
 input[type=range]:disabled{cursor:not-allowed}
 
 .vn{width:48px;text-align:right;font-size:12.5px;font-weight:700;
-  color:var(--pink-dark);font-family:ui-monospace,Consolas,monospace;
+  color:var(--rose-deep);font-family:ui-monospace,Consolas,monospace;
   cursor:pointer;flex:none}
-.vn:hover{color:var(--pink-deep);text-decoration:underline}
+.vn:hover{color:var(--rose);text-decoration:underline}
 
-#msg,#vmsg{font-size:12.5px;color:var(--pink-deep);font-weight:600;
-  letter-spacing:.3px}
-::placeholder{color:#dcc9d1}
+#n-msg,#s-msg,#v-msg{font-size:12.5px;color:var(--rose-deep);
+  font-weight:600;letter-spacing:.3px;line-height:1.7}
+#n-msg .en,#s-msg .en,#v-msg .en{color:var(--plum-soft);font-weight:400;
+  font-family:Georgia,serif;font-style:italic;font-size:11px}
+::placeholder{color:#cbbcd8}
 
 /* ============ 页脚 ============ */
-.foot{margin-top:34px;text-align:center;font-size:11.5px;font-style:italic;
-  color:#d3c2c9;letter-spacing:.6px;
-  font-family:Georgia,"Times New Roman",serif}
-.foot .orn{max-width:180px;margin:0 auto 14px;opacity:.7}
+.foot{margin-top:36px;text-align:center;font-size:13px;
+  color:var(--plum-soft);letter-spacing:1.2px;
+  font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.foot .orn{max-width:190px;margin:0 auto 14px;opacity:.75}
 
 /* ============ 回到顶部 ============ */
-#top{
-  position:fixed;right:24px;bottom:28px;z-index:60;
+#top{position:fixed;right:24px;bottom:28px;z-index:60;
   width:50px;height:50px;min-width:50px;padding:0;border-radius:50%;border:none;
   display:none;align-items:center;justify-content:center;
-  background:var(--pink);color:#fff;
-  box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--pink-pale),
-             0 8px 24px rgba(255,143,177,.5);
-  transition:transform .15s ease;
-}
+  background:var(--rose);color:#fff;
+  box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--lilac-soft),
+             0 8px 24px rgba(242,167,195,.5);transition:transform .15s}
 #top.show{display:flex}
-#top:hover{background:var(--pink-dark);transform:translateY(-2px)}
+#top:hover{background:var(--rose-deep);transform:translateY(-2px)}
 
-/* ============ 进门 ============ */
+/* ============ 入场提问 ============ */
 #gate{position:fixed;inset:0;z-index:9999;display:flex;
   align-items:center;justify-content:center;padding:24px;
-  background:linear-gradient(160deg,#ffd9e6 0%,#fff7fa 55%,#ffe9f1 100%)}
+  background:linear-gradient(165deg,#f3e6f7 0%,#fdfbff 52%,#fdeef4 100%)}
 #gate.hide{display:none}
-.gate-card{width:100%;max-width:450px;background:#fff;
-  border:1.5px solid var(--pink-line);border-radius:28px;
-  padding:30px 28px 22px;text-align:center;
-  box-shadow:0 0 0 5px #fff,0 0 0 6.5px var(--pink-pale),
-             0 20px 54px rgba(255,143,177,.32)}
-.gate-crown{color:var(--pink);margin-bottom:8px;
-  animation:crownFloat 2.8s ease-in-out infinite}
+.gate-card{width:100%;max-width:460px;background:#fff;
+  border:1.5px solid var(--line);border-radius:28px;padding:32px 30px 24px;
+  text-align:center;
+  box-shadow:0 0 0 5px #fff,0 0 0 6.5px var(--lilac-soft),
+             0 20px 54px rgba(201,182,228,.36)}
+.gate-crown{color:var(--rose);margin-bottom:10px;
+  animation:crownFloat 3s ease-in-out infinite}
 @keyframes crownFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.gate-card h2{font-size:20px;margin:0 0 6px;color:var(--ink);
-  line-height:1.55;font-weight:700;letter-spacing:.3px}
-.gate-en{font-size:13px;font-style:italic;letter-spacing:.4px;
-  color:var(--pink-dark);margin-bottom:2px;
+.gate-card h2{font-size:20px;margin:0 0 8px;color:var(--plum);
+  line-height:1.6;font-weight:700;letter-spacing:.3px}
+.gate-en{font-size:14px;font-style:italic;letter-spacing:.4px;
+  color:var(--rose-deep);margin-bottom:3px;
   font-family:Georgia,"Times New Roman",serif}
-.gate-by{font-size:11.5px;font-style:italic;color:#c9b3bb;text-align:right;
-  padding-right:6px;margin-bottom:16px;
-  font-family:Georgia,"Times New Roman",serif}
-.gate-sub{font-size:12.5px;color:#bda8b0;margin-bottom:18px;letter-spacing:.3px}
+.gate-by{font-size:12px;font-style:italic;color:#b7a7c4;
+  text-align:right;padding-right:6px;margin-bottom:18px;
+  font-family:Georgia,"Times New Roman",serif;letter-spacing:.5px}
+.gate-sub{font-size:12px;color:#b7a7c4;margin-bottom:18px;
+  letter-spacing:.3px;line-height:1.9}
+.gate-sub .en{display:block;font-style:italic;font-family:Georgia,serif;
+  font-size:11px}
 #gateIn{width:100%;padding:14px 16px;font-size:16px;
-  border:1.5px solid var(--pink-line);border-radius:14px;
-  background:var(--pink-soft);color:var(--ink);text-align:center;
-  font-family:inherit}
-#gateIn:focus{outline:none;border-color:var(--pink);background:#fff;
-  box-shadow:0 0 0 4px rgba(255,143,177,.18)}
+  border:1.5px solid var(--line);border-radius:14px;background:var(--pearl);
+  color:var(--plum);text-align:center;font-family:inherit}
+#gateIn:focus{outline:none;border-color:var(--rose);background:#fff;
+  box-shadow:0 0 0 4px rgba(242,167,195,.2)}
 #gateBtn{width:100%;margin-top:14px;padding:14px;font-size:16px;
-  background:var(--pink);border-color:var(--pink);color:#fff;
-  box-shadow:0 8px 22px rgba(255,143,177,.5)}
-#gateMsg{margin-top:14px;font-size:14px;font-weight:700;
-  color:var(--pink-deep);min-height:22px;line-height:1.6}
-.gate-sign{margin-top:20px;padding-top:13px;
-  border-top:1px dashed var(--pink-line);text-align:center;
-  font-size:12px;color:#bda8b0;letter-spacing:.6px}
+  background:var(--rose);border-color:var(--rose);color:#fff;
+  box-shadow:0 8px 22px rgba(242,167,195,.5)}
+#gateMsg{margin-top:14px;font-size:13.5px;font-weight:700;
+  color:var(--rose-deep);min-height:24px;line-height:1.8}
+#gateMsg .en{display:block;font-family:Georgia,serif;font-style:italic;
+  font-size:11.5px;font-weight:400;color:var(--plum-soft)}
+.gate-sign{margin-top:20px;padding-top:14px;
+  border-top:1px dashed var(--line);text-align:center;
+  font-size:11.5px;color:#b7a7c4;letter-spacing:.5px;line-height:1.9}
+.gate-sign .en{display:block;font-family:Georgia,serif;font-style:italic;
+  font-size:11px}
 @keyframes shake{
   0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}
   40%{transform:translateX(9px)}60%{transform:translateX(-6px)}
@@ -262,59 +277,76 @@ input[type=range]:disabled{cursor:not-allowed}
 /* ============ 谢谢 ============ */
 #thanks{position:fixed;inset:0;z-index:99999;display:flex;
   flex-direction:column;align-items:center;justify-content:center;
-  background:linear-gradient(160deg,#ffd9e6 0%,#fff7fa 55%,#ffe9f1 100%);
-  opacity:0;pointer-events:none;transition:opacity .45s ease}
+  background:linear-gradient(165deg,#f3e6f7 0%,#fdfbff 52%,#fdeef4 100%);
+  opacity:0;pointer-events:none;transition:opacity .45s}
 #thanks.show{opacity:1;pointer-events:auto}
-.thanks-heart{color:var(--pink);margin-bottom:14px;
+.thanks-heart{color:var(--rose);margin-bottom:14px;
   animation:beat 1.05s ease-in-out infinite;
-  filter:drop-shadow(0 6px 16px rgba(255,143,177,.5))}
+  filter:drop-shadow(0 6px 16px rgba(242,167,195,.55))}
 @keyframes beat{0%,100%{transform:scale(1)}45%{transform:scale(1.15)}}
-.thanks-cn{font-size:34px;font-weight:800;letter-spacing:8px;
-  color:var(--pink-deep);text-indent:8px}
-.thanks-en{margin-top:6px;font-size:14px;font-style:italic;
-  letter-spacing:1.2px;color:var(--pink-dark);
+.thanks-cn{font-size:34px;font-weight:800;letter-spacing:10px;
+  color:var(--rose-deep);text-indent:10px}
+.thanks-en{margin-top:8px;font-size:14px;font-style:italic;
+  letter-spacing:1.4px;color:var(--plum-soft);
   font-family:Georgia,"Times New Roman",serif}
 
-/* ============ 选择页 ============ */
+/* ============ 仙境大厅 ============ */
 #picker{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:28px;overflow:auto;
-  background:linear-gradient(160deg,#ffd9e6 0%,#fff7fa 55%,#ffe9f1 100%)}
+  background:linear-gradient(165deg,#f3e6f7 0%,#fdfbff 52%,#fdeef4 100%)}
 #picker.hide{display:none}
-.pick-head{text-align:center;margin-bottom:26px}
-.pick-head h1{font-size:clamp(21px,3.4vw,27px);font-weight:800;
-  color:var(--pink-deep);letter-spacing:2px;margin:0 0 4px}
-.pick-head .en{font-size:12.5px;font-style:italic;color:#c9a9b6;
-  letter-spacing:.8px;font-family:Georgia,"Times New Roman",serif}
-.pick-head .orn{max-width:260px;margin:14px auto 0}
+.pick-head{text-align:center;margin-bottom:8px}
+.pick-title{font-size:clamp(20px,3.2vw,26px);font-weight:800;
+  color:var(--plum);letter-spacing:2px;margin:0 0 5px}
+.pick-title .en{display:block;font-size:13px;font-weight:400;
+  font-style:italic;color:var(--rose-deep);letter-spacing:.8px;
+  margin-top:6px;font-family:Georgia,serif}
+.pick-epi{text-align:center;margin:14px 0 26px;line-height:1.85}
+.pick-epi .q{font-size:13px;font-family:Georgia,serif;font-style:italic;
+  color:var(--rose-deep);letter-spacing:.4px}
+.pick-epi .t{font-size:11.5px;color:#b8aac4;letter-spacing:.4px;margin-top:2px}
 
-.pick-row{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
-.pick-card{width:270px;padding:30px 24px 24px;border-radius:26px;background:#fff;
-  border:1.5px solid var(--pink-line);text-align:center;cursor:pointer;
-  position:relative;
-  box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--pink-pale),
-             0 16px 44px rgba(255,143,177,.26);
-  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.pick-card:hover{transform:translateY(-6px);border-color:var(--pink);
-  box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--pink-line),
-             0 24px 60px rgba(255,143,177,.4)}
-.pick-ico{color:var(--pink);margin-bottom:12px;display:flex;justify-content:center}
-.pick-t{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:3px}
-.pick-s{font-size:12.5px;color:#b8a2ab;margin-top:9px;line-height:1.75;
+.pick-row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.pick-card{width:262px;padding:28px 22px 22px;border-radius:26px;
+  background:#fff;border:1.5px solid var(--line);text-align:center;
+  cursor:pointer;position:relative;
+  box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--lilac-soft),
+             0 16px 44px rgba(201,182,228,.3);
+  transition:transform .18s,box-shadow .18s,border-color .18s}
+.pick-card:hover{transform:translateY(-6px);border-color:var(--rose);
+  box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--line),
+             0 24px 60px rgba(242,167,195,.42)}
+.pick-ico{color:var(--rose);margin-bottom:12px;display:flex;justify-content:center}
+.pick-t{font-size:19px;font-weight:800;color:var(--plum);letter-spacing:3px}
+.pick-ten{font-size:11.5px;font-style:italic;color:var(--rose-deep);
+  letter-spacing:.6px;margin-top:3px;font-family:Georgia,serif}
+.pick-q{font-size:11.5px;font-family:Georgia,serif;font-style:italic;
+  color:var(--rose-deep);line-height:1.8;margin-top:14px;
+  padding-top:12px;border-top:1px dashed var(--line);letter-spacing:.3px}
+.pick-qt{font-size:11px;color:#b8aac4;line-height:1.7;margin-top:4px;
   letter-spacing:.3px}
-.pick-s.warn{color:var(--pink-deep);font-weight:600;margin-top:10px;
-  font-size:12px;letter-spacing:.6px}
-.pick-foot{margin-top:28px;font-size:11.5px;font-style:italic;color:#c9a9b6;
-  letter-spacing:.6px;font-family:Georgia,"Times New Roman",serif}
+.pick-d{font-size:12px;color:#a495b0;margin-top:12px;line-height:1.85;
+  letter-spacing:.3px}
+.pick-d .en{display:block;font-size:10.5px;font-style:italic;
+  font-family:Georgia,serif;color:#c3b5cf;margin-top:2px}
+.pick-warn{color:var(--rose-deep);font-weight:600;margin-top:10px;
+  font-size:11.5px;letter-spacing:.5px}
+.pick-warn .en{display:block;font-weight:400;font-style:italic;
+  font-size:10.5px;color:#c3b5cf;font-family:Georgia,serif}
+.pick-foot{margin-top:28px;font-size:12px;font-style:italic;
+  color:var(--plum-soft);letter-spacing:1px;
+  font-family:Georgia,"Times New Roman",serif}
 
 /* ============ 手机 ============ */
 @media (max-width:620px){
-  #bar,#vbar{display:grid;grid-template-columns:1fr 1fr 1fr;
+  #n-bar,#s-bar,#v-bar{display:grid;grid-template-columns:1fr 1fr 1fr;
     gap:8px;padding:14px 12px;border-radius:18px}
-  #bar button,#vbar button{width:100%;padding:10px 3px;font-size:12.5px;gap:4px}
-  #pick,#vpick,#switchToVideo,#switchToAudio{grid-column:1 / -1}
-  #bar label,#vbar label{grid-column:1 / -1;font-size:13.5px;gap:8px}
-  #drophint,#vdrophint{grid-column:1 / -1;padding:9px 10px;font-size:11.8px}
-  #msg,#vmsg{grid-column:1 / -1;text-align:center}
+  #n-bar button,#s-bar button,#v-bar button{
+    width:100%;padding:10px 3px;font-size:12.5px;gap:4px}
+  #n-pick,#s-pick,#v-pick,#n-back,#s-back,#v-back{grid-column:1 / -1}
+  #n-bar label,#s-bar label,#v-bar label{grid-column:1 / -1;font-size:13.5px;gap:8px}
+  #n-drophint,#s-drophint,#v-drophint{grid-column:1 / -1;padding:9px 10px}
+  #n-msg,#s-msg,#v-msg{grid-column:1 / -1;text-align:center}
 
   .row{grid-template-columns:auto minmax(0,1fr) auto auto auto;
     grid-template-areas:"cb nm dl dl dl" "pb vo vn q5 lk";
@@ -322,10 +354,11 @@ input[type=range]:disabled{cursor:not-allowed}
   .cb{grid-area:cb}.nm{grid-area:nm}.pb{grid-area:pb}
   .vo{grid-area:vo}.vn{grid-area:vn}.q5{grid-area:q5}
   .lk{grid-area:lk;justify-self:end}.dl{grid-area:dl;justify-self:end}
-  .name{white-space:normal;word-break:break-all;line-height:1.38;font-size:14px;
+  .name{white-space:normal;word-break:break-all;line-height:1.4;font-size:14px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
     overflow:hidden}
-  #list .row input[type=range],#vlist .vrow input[type=range]{width:100%;min-width:0}
+  #n-list .row input[type=range],#s-list .row input[type=range],
+  #v-list .vrow input[type=range]{width:100%;min-width:0}
 
   .vrow{display:flex;flex-wrap:wrap;gap:8px 10px;padding:12px 10px}
   .vrow .vnm{flex:1 1 100%;order:-1}
@@ -333,16 +366,16 @@ input[type=range]:disabled{cursor:not-allowed}
 
   #top{right:16px;bottom:18px;width:46px;height:46px;min-width:46px}
   .gate-card{padding:26px 20px 20px}
-  .gate-card h2{font-size:18.5px}
-  .thanks-cn{font-size:30px;letter-spacing:6px}
-  .pick-card{width:100%;max-width:340px;padding:26px 20px 20px}
-  .pick-row{gap:16px}
+  .gate-card h2{font-size:18px}
+  .thanks-cn{font-size:30px;letter-spacing:8px}
+  .pick-card{width:100%;max-width:340px;padding:24px 18px 18px}
+  .pick-row{gap:14px}
 }
 </style>
 </head>
 <body>
 
-<!-- ================= 进门 ================= -->
+<!-- ================= 入场提问 ================= -->
 <div id="gate">
   <div class="gate-card">
     <div class="gate-crown">
@@ -355,12 +388,18 @@ input[type=range]:disabled{cursor:not-allowed}
     </div>
     <h2>我是不是全世界最棒的宝宝呀？</h2>
     <div class="gate-en">Am I the fairest of them all?</div>
-    <div class="gate-by">— a certain very smug lady</div>
-    <div class="gate-sub">回答「是」或「当然」即可进入</div>
-    <input id="gateIn" type="text" placeholder="在这里回答…" autocomplete="off">
-    <button id="gateBtn">确定</button>
+    <div class="gate-by">— Titania</div>
+    <div class="gate-sub">
+      回答「是」或「当然」即可进入
+      <span class="en">Answer "yes" — or "of course".</span>
+    </div>
+    <input id="gateIn" type="text" placeholder="在这里回答⋯ answer here⋯" autocomplete="off">
+    <button id="gateBtn" title="Enter">确定</button>
     <div id="gateMsg"></div>
-    <div class="gate-sign">本问题的最终解释权归她所有</div>
+    <div class="gate-sign">
+      本问题的最终解释权归她所有
+      <span class="en">All rights reserved — by her, and by her alone.</span>
+    </div>
   </div>
 </div>
 
@@ -374,25 +413,27 @@ input[type=range]:disabled{cursor:not-allowed}
     </svg>
   </div>
   <div class="thanks-cn">谢谢</div>
-  <div class="thanks-en">Thank You</div>
+  <div class="thanks-en">Thank you</div>
 </div>
 
-<!-- ================= 选择页 ================= -->
+<!-- ================= 仙境大厅 ================= -->
 <div id="picker" hidden>
   <div class="pick-head">
-    <h1>今晚，想看哪一场？</h1>
-    <div class="en">Which show shall we open?</div>
-    <div class="orn"><span></span>
-      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
-        <path d="M12 3.2l2.2 5.6 5.8 1.4-5.8 1.4L12 17.2 9.8 11.6 4 10.2l5.8-1.4z"
-              fill="currentColor"/></svg>
-      <span></span></div>
+    <h1 class="pick-title">
+      夏夜已至。您想去哪一处？
+      <span class="en">Where shall we dream tonight?</span>
+    </h1>
+  </div>
+
+  <div class="pick-epi">
+    <div class="q">Over hill, over dale, / Thorough bush, thorough briar.</div>
+    <div class="t">越山丘，越小径，穿过灌木与荆棘。</div>
   </div>
 
   <div class="pick-row">
-    <div class="pick-card" id="toAudio">
+    <div class="pick-card" id="toNight">
       <div class="pick-ico">
-        <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
           <path d="M9.2 17.4V6.1l9.2-1.9v11.3" stroke="currentColor"
                 stroke-width="1.8" fill="none" stroke-linecap="round"
                 stroke-linejoin="round"/>
@@ -400,13 +441,18 @@ input[type=range]:disabled{cursor:not-allowed}
           <circle cx="15.8" cy="15.9" r="2.7" fill="currentColor"/>
         </svg>
       </div>
-      <div class="pick-t">音乐会</div>
-      <div class="pick-s">数十位同台，各按其声<br>同时演奏 · 各自成调 · 循环不息</div>
+      <div class="pick-t">夜乐</div>
+      <div class="pick-ten">Night-Music</div>
+      <div class="pick-q">“Mine ear is much enamour'd of thy note.”</div>
+      <div class="pick-qt">此音入我耳，甚为可人。</div>
+      <div class="pick-d">
+        数十位同台，各按其声<span class="en">Many at once, each in its own voice.</span>
+      </div>
     </div>
 
-    <div class="pick-card" id="toVideo">
+    <div class="pick-card" id="toShadow">
       <div class="pick-ico">
-        <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
           <rect x="3" y="5.2" width="18" height="13.6" rx="2.6"
                 stroke="currentColor" stroke-width="1.8" fill="none"/>
           <path d="M8.2 5.2v13.6M15.8 5.2v13.6" stroke="currentColor"
@@ -415,192 +461,271 @@ input[type=range]:disabled{cursor:not-allowed}
                 stroke-width="1.5" fill="none"/>
         </svg>
       </div>
-      <div class="pick-t">放映厅</div>
-      <div class="pick-s">逐部登场，谢幕即请下一位<br>次序可排 · 全场循环</div>
-      <div class="pick-s warn">请在电脑上观赏</div>
+      <div class="pick-t">影戏</div>
+      <div class="pick-ten">Shadow-Play</div>
+      <div class="pick-q">“While these visions did appear.”</div>
+      <div class="pick-qt">当这些幻影显形之时。</div>
+      <div class="pick-d">
+        逐部登场，谢幕即请下一位<span class="en">One by one, upon the stage.</span>
+      </div>
+      <div class="pick-warn">
+        请在电脑上观赏
+        <span class="en">Best upon a larger glass.</span>
+      </div>
+    </div>
+
+    <div class="pick-card" id="toVeil">
+      <div class="pick-ico">
+        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
+          <path d="M4 4.5h16v6.5c0 5-3.6 8.5-8 8.5s-8-3.5-8-8.5z"
+                stroke="currentColor" stroke-width="1.7" fill="none"
+                stroke-linejoin="round"/>
+          <path d="M8.6 8.6c1.6 1 4.2 1 5.8 0M12 13.4v2.6"
+                stroke="currentColor" stroke-width="1.5" fill="none"
+                stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="pick-t">纱后</div>
+      <div class="pick-ten">Behind the Veil</div>
+      <div class="pick-q">“Love looks not with the eyes,<br>but with the mind.”</div>
+      <div class="pick-qt">爱不凭眼观，乃凭心见。</div>
+      <div class="pick-d">
+        纱幕垂下，只闻其声<span class="en">Veiled — and heard only.</span>
+      </div>
+      <div class="pick-warn">
+        请在电脑上聆听
+        <span class="en">Best upon a larger glass.</span>
+      </div>
     </div>
   </div>
 
-  <div class="pick-foot">谨由某位素来得意的女士亲手布置</div>
+  <div class="pick-foot">— Titania</div>
 </div>
 
-<!-- ================= 音乐会 ================= -->
-<div id="viewAudio" hidden>
-  <div id="bar">
-    <button id="pick" class="main">
-      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-        <path d="M12 5.5v13M5.5 12h13" stroke="currentColor" stroke-width="2.2"
-              fill="none" stroke-linecap="round"/></svg>
-      呈上节目单
-    </button>
-    <button id="play">开幕</button>
-    <button id="stop">落幕</button>
-    <button id="reset">众音归位</button>
-    <button id="lockall">全部封印</button>
-    <button id="exp">誊录</button>
-    <button id="imp">吟诵</button>
-    <label class="wide"><input type="checkbox" id="loop" checked> 循环演奏</label>
+<!-- ================= 夜乐 ================= -->
+<div id="viewNight" hidden>
+  <div id="n-bar">
+    <button id="n-pick" class="main" title="Choose a song">点一曲</button>
+    <button id="n-play" title="I pray thee, gentle mortal, sing again.">起乐</button>
+    <button id="n-stop" title="So, good night unto you all.">收声</button>
+    <button id="n-reset" title="Every fairy take his gait.">众音归位</button>
+    <button id="n-lock" title="Sleep thou.">全部封印</button>
+    <button id="n-exp" title="The poet's pen turns them to shapes.">誊录</button>
+    <button id="n-imp" title="And as imagination bodies forth.">吟诵</button>
+    <label class="wide"><input type="checkbox" id="n-loop" checked> 循环不歇</label>
     <label class="wide">
-      总音量 <input id="master" type="range" min="0" max="1" step="0.01" value="1">
-      <span class="vn" id="mv">100%</span>
+      总音量 <input id="n-master" type="range" min="0" max="1" step="0.01" value="1">
+      <span class="vn" id="n-mv">100%</span>
     </label>
-    <span id="msg"></span>
-    <button id="switchToVideo" class="switchbtn">移步放映厅</button>
-    <div id="drophint">直接拖进来就好哦 —— 音乐会的座位，管够。</div>
+    <span id="n-msg"></span>
+    <button id="n-back" class="switchbtn" title="Back to the hall">回大厅</button>
+    <div id="n-drophint">
+      直接拖进来就好哦 —— 夜乐的座位，管够。
+      <span class="en">Drop them in — there is room enough for all.</span>
+    </div>
   </div>
 
-  <div id="cfgbox" hidden>
+  <div id="n-cfgbox" hidden>
     <div class="cfghd">
-      <span>节目单 · 誊录与吟诵</span>
-      <button id="cfgclose">合上</button>
+      <span>曲目单 · 誊录与吟诵
+        <span class="en">The Roll — Written &amp; Recalled</span></span>
+      <button id="n-cfgclose">合上</button>
     </div>
-    <textarea id="cfg" placeholder="誊录的咒文会落在此处；若要复用，把它贴回来，再点「照此吟诵」。"></textarea>
+    <textarea id="n-cfg" placeholder="誊录的咒文会落在此处；若要复用，把它贴回来，再点「照此吟诵」。
+The written charm appears here."></textarea>
     <div class="cfgft">
-      <button id="cfgapply" class="main">照此吟诵</button>
-      <button id="cfgcopy">一并抄走</button>
+      <button id="n-cfgapply" class="main">照此吟诵</button>
+      <button id="n-cfgcopy">一并抄走</button>
     </div>
   </div>
 
-  <div id="list"></div>
-  <div id="emptyA" class="empty">
+  <div id="n-list"></div>
+  <div id="n-empty" class="empty">
     <div class="orn"><span></span>
       <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
-        <path d="M12 3.2l2.2 5.6 5.8 1.4-5.8 1.4L12 17.2 9.8 11.6 4 10.2l5.8-1.4z"
+        <path d="M12 2.5l1.8 7.7 7.7 1.8-7.7 1.8L12 21.5l-1.8-7.7L2.5 12l7.7-1.8z"
               fill="currentColor"/></svg>
       <span></span></div>
-    <div class="big">幕布未启，尚无人登台。何不先请几位入席？</div>
-    <div class="en">The curtain has not risen.</div>
+    <div class="quote">“Come, now a roundel and a fairy song.”</div>
+    <div class="trans">来，先来一支轮舞、一曲仙歌。</div>
+    <div class="note">尚未有人登台。何不先请几位入席？<br>No one has yet taken the stage.</div>
   </div>
 
   <div class="foot">
     <div class="orn"><span></span>
       <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true">
-        <path d="M12 3.2l2.2 5.6 5.8 1.4-5.8 1.4L12 17.2 9.8 11.6 4 10.2l5.8-1.4z"
+        <path d="M12 2.5l1.8 7.7 7.7 1.8-7.7 1.8L12 21.5l-1.8-7.7L2.5 12l7.7-1.8z"
               fill="currentColor"/></svg>
       <span></span></div>
-    某位素来得意的女士
+    Titania
   </div>
 </div>
 
-<!-- ================= 放映厅 ================= -->
-<div id="viewVideo" hidden>
-  <div id="vbar">
-    <button id="vpick" class="main">
-      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-        <path d="M12 5.5v13M5.5 12h13" stroke="currentColor" stroke-width="2.2"
-              fill="none" stroke-linecap="round"/></svg>
-      呈上片单
-    </button>
-    <button id="vplay">开演</button>
-    <button id="vstop">散场</button>
-    <button id="vlock">全部封印</button>
-    <button id="vexp">誊录</button>
-    <button id="vimp">吟诵</button>
+<!-- ================= 影戏 ================= -->
+<div id="viewShadow" hidden>
+  <div id="v-bar">
+    <button id="v-pick" class="main" title="Choose a play">择一出</button>
+    <button id="v-play" title="Begin the play.">起戏</button>
+    <button id="v-stop" title="And this weak and idle theme, no more yielding but a dream.">收戏</button>
+    <button id="v-lock" title="Sleep thou.">全部封印</button>
+    <button id="v-exp" title="The poet's pen turns them to shapes.">誊录</button>
+    <button id="v-imp" title="And as imagination bodies forth.">吟诵</button>
     <label class="wide">
-      总音量 <input id="vmaster" type="range" min="0" max="1" step="0.01" value="1">
-      <span class="vn" id="vmv">100%</span>
+      总音量 <input id="v-master" type="range" min="0" max="1" step="0.01" value="1">
+      <span class="vn" id="v-mv">100%</span>
     </label>
-    <span id="vmsg"></span>
-    <button id="switchToAudio" class="switchbtn">移步音乐会</button>
-    <div id="vdrophint">直接拖进来就好哦 —— 放映厅的位子，随您挑。</div>
+    <span id="v-msg"></span>
+    <button id="v-back" class="switchbtn" title="Back to the hall">回大厅</button>
+    <div id="v-drophint">
+      直接拖进来就好哦 —— 影戏的位子，随您挑。
+      <span class="en">Drop them in — the seats are yours to choose.</span>
+    </div>
   </div>
 
-  <div id="vstage">
-    <video id="vplayer" playsinline controls preload="metadata"></video>
-    <div id="vnow">尚未开演</div>
+  <div id="v-stage">
+    <video id="v-player" playsinline controls preload="metadata"></video>
+    <div id="v-now">尚未开演</div>
   </div>
 
-  <div id="vcfgbox" hidden>
+  <div id="v-cfgbox" hidden>
     <div class="cfghd">
-      <span>片单 · 誊录与吟诵</span>
-      <button id="vcfgclose">合上</button>
+      <span>戏目 · 誊录与吟诵
+        <span class="en">The Playbill — Written &amp; Recalled</span></span>
+      <button id="v-cfgclose">合上</button>
     </div>
-    <textarea id="vcfg" placeholder="誊录的咒文会落在此处；若要复用，把它贴回来，再点「照此吟诵」。"></textarea>
+    <textarea id="v-cfg" placeholder="誊录的咒文会落在此处；若要复用，把它贴回来，再点「照此吟诵」。
+The written charm appears here."></textarea>
     <div class="cfgft">
-      <button id="vcfgapply" class="main">照此吟诵</button>
-      <button id="vcfgcopy">一并抄走</button>
+      <button id="v-cfgapply" class="main">照此吟诵</button>
+      <button id="v-cfgcopy">一并抄走</button>
     </div>
   </div>
 
-  <div id="vlist"></div>
-  <div id="emptyV" class="empty">
+  <div id="v-list"></div>
+  <div id="v-empty" class="empty">
     <div class="orn"><span></span>
       <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
-        <path d="M12 3.2l2.2 5.6 5.8 1.4-5.8 1.4L12 17.2 9.8 11.6 4 10.2l5.8-1.4z"
+        <path d="M12 2.5l1.8 7.7 7.7 1.8-7.7 1.8L12 21.5l-1.8-7.7L2.5 12l7.7-1.8z"
               fill="currentColor"/></svg>
       <span></span></div>
-    <div class="big">片单还空着 —— 尚未遇着合心意的片子。慢慢挑，不急。</div>
-    <div class="en">No picture has been chosen yet.</div>
+    <div class="quote">“If we shadows have offended,<br>Think but this, and all is mended.”</div>
+    <div class="trans">若我们这些影子冒犯了您，只当这一切并未发生。</div>
+    <div class="note">今夜尚无戏目。慢慢选，不急。<br>No play is set tonight.</div>
   </div>
 
   <div class="foot">
     <div class="orn"><span></span>
       <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true">
-        <path d="M12 3.2l2.2 5.6 5.8 1.4-5.8 1.4L12 17.2 9.8 11.6 4 10.2l5.8-1.4z"
+        <path d="M12 2.5l1.8 7.7 7.7 1.8-7.7 1.8L12 21.5l-1.8-7.7L2.5 12l7.7-1.8z"
               fill="currentColor"/></svg>
       <span></span></div>
-    某位素来得意的女士
+    Titania
   </div>
 </div>
 
-<button id="top" title="回到顶部">
+<!-- ================= 纱后 ================= -->
+<div id="viewVeil" hidden>
+  <div id="s-bar">
+    <button id="s-pick" class="main" title="Choose a song">点一曲</button>
+    <button id="s-play" title="I pray thee, gentle mortal, sing again.">起乐</button>
+    <button id="s-stop" title="So, good night unto you all.">收声</button>
+    <button id="s-reset" title="Every fairy take his gait.">众音归位</button>
+    <button id="s-lock" title="Sleep thou.">全部封印</button>
+    <button id="s-exp" title="The poet's pen turns them to shapes.">誊录</button>
+    <button id="s-imp" title="And as imagination bodies forth.">吟诵</button>
+    <label class="wide"><input type="checkbox" id="s-loop" checked> 循环不歇</label>
+    <label class="wide">
+      总音量 <input id="s-master" type="range" min="0" max="1" step="0.01" value="1">
+      <span class="vn" id="s-mv">100%</span>
+    </label>
+    <span id="s-msg"></span>
+    <button id="s-back" class="switchbtn" title="Back to the hall">回大厅</button>
+    <div id="s-drophint">
+      直接拖进来就好哦 —— 纱后只听声，不问形。
+      <span class="en">Drop them in — behind the veil, only voices matter.</span>
+    </div>
+  </div>
+
+  <div id="s-cfgbox" hidden>
+    <div class="cfghd">
+      <span>纱后名录 · 誊录与吟诵
+        <span class="en">The Veiled Roll — Written &amp; Recalled</span></span>
+      <button id="s-cfgclose">合上</button>
+    </div>
+    <textarea id="s-cfg" placeholder="誊录的咒文会落在此处；若要复用，把它重新贴回，再点「照此吟诵」。
+The written charm appears here."></textarea>
+    <div class="cfgft">
+      <button id="s-cfgapply" class="main">照此吟诵</button>
+      <button id="s-cfgcopy">一并抄走</button>
+    </div>
+  </div>
+
+  <div id="s-list"></div>
+  <div id="s-empty" class="empty">
+    <div class="orn"><span></span>
+      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+        <path d="M12 2.5l1.8 7.7 7.7 1.8-7.7 1.8L12 21.5l-1.8-7.7L2.5 12l7.7-1.8z"
+              fill="currentColor"/></svg>
+      <span></span></div>
+    <div class="quote">“Sing me now asleep;<br>Then to your offices, and let me rest.”</div>
+    <div class="trans">唱到我睡去，然后各自散去，让我安歇。</div>
+    <div class="note">纱后无声。<br>Behind the veil, all is silent.</div>
+  </div>
+
+  <div class="foot">
+    <div class="orn"><span></span>
+      <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true">
+        <path d="M12 2.5l1.8 7.7 7.7 1.8-7.7 1.8L12 21.5l-1.8-7.7L2.5 12l7.7-1.8z"
+              fill="currentColor"/></svg>
+      <span></span></div>
+    Titania
+  </div>
+</div>
+
+<button id="top" title="回到顶部 · Back to top">
   <svg viewBox="0 0 24 24" width="20" height="20">
     <path d="M12 19V6M6 12l6-6 6 6" stroke="currentColor" stroke-width="2.1"
           fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
 </button>
 
-<input type="file" id="f" multiple accept="audio/*" hidden>
-<input type="file" id="vf" multiple accept="video/*" hidden>
+<input type="file" id="n-file" multiple accept="audio/*" hidden>
+<input type="file" id="v-file" multiple accept="video/*" hidden>
+<input type="file" id="s-file" multiple accept="video/*" hidden>
 
 <script>
-var KEY_A = "multiAudio.v8";
-var KEY_V = "videoPlaylist.v8";
-var DEF_A = 0.25;
-var DEF_V = 0.05;
-var QUICK = 0.05;
-var ASK_ON_START = true;
-
-var tracks = [], videos = [];
-var curIdx = 0, vLocked = false, vErrRun = 0;
+var DEF_A = 0.25, DEF_V = 0.05, QUICK = 0.05, ASK_ON_START = true;
 var $ = function(id){ return document.getElementById(id); };
 
-/* ---------- 图标 ---------- */
 var I_PLAY  = '<svg viewBox="0 0 24 24" width="15" height="15"><polygon points="8,5 20,12 8,19" fill="currentColor"/></svg>';
 var I_PAUSE = '<svg viewBox="0 0 24 24" width="15" height="15"><rect x="7" y="5" width="4.2" height="14" rx="1.6" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6" fill="currentColor"/></svg>';
-
 var I_LOCK = '<svg viewBox="0 0 24 24" width="14" height="14">'
   + '<path d="M8.7 11V8.2a3.3 3.3 0 0 1 6.6 0V11" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
-  + '<path d="M12 21s-5.7-3.4-7.1-6.9C3.6 10.9 5.2 8.3 7.8 8c1.6-.2 3 .7 4.2 2.1 1.2-1.4 2.6-2.3 4.2-2.1 2.6.3 4.2 2.9 2.9 6.1C17.7 17.6 12 21 12 21z" fill="currentColor"/>'
-  + '</svg>';
-
+  + '<path d="M12 21s-5.7-3.4-7.1-6.9C3.6 10.9 5.2 8.3 7.8 8c1.6-.2 3 .7 4.2 2.1 1.2-1.4 2.6-2.3 4.2-2.1 2.6.3 4.2 2.9 2.9 6.1C17.7 17.6 12 21 12 21z" fill="currentColor"/></svg>';
 var I_OPEN = '<svg viewBox="0 0 24 24" width="14" height="14">'
   + '<path d="M8.7 11V8.2a3.3 3.3 0 0 1 6.1-1.9" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
-  + '<path d="M12 21s-5.7-3.4-7.1-6.9C3.6 10.9 5.2 8.3 7.8 8c1.6-.2 3 .7 4.2 2.1 1.2-1.4 2.6-2.3 4.2-2.1 2.6.3 4.2 2.9 2.9 6.1C17.7 17.6 12 21 12 21z" fill="currentColor" opacity=".28"/>'
-  + '</svg>';
-
+  + '<path d="M12 21s-5.7-3.4-7.1-6.9C3.6 10.9 5.2 8.3 7.8 8c1.6-.2 3 .7 4.2 2.1 1.2-1.4 2.6-2.3 4.2-2.1 2.6.3 4.2 2.9 2.9 6.1C17.7 17.6 12 21 12 21z" fill="currentColor" opacity=".28"/></svg>';
 var I_TRASH = '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M4.8 7.2h14.4M9.6 7.2V5.4h4.8v1.8M7 7.2l.9 12h8.2L17 7.2" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-var I_UP    = '<svg viewBox="0 0 24 24" width="13" height="13"><path d="M12 18V7M7 12l5-5 5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-var I_DOWN  = '<svg viewBox="0 0 24 24" width="13" height="13"><path d="M12 6v11M7 12l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-/* ---------- 存取 ---------- */
-function loadK(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}"); }catch(e){ return {}; } }
-function saveK(k,o){ try{ localStorage.setItem(k, JSON.stringify(o)); }catch(e){} }
+var I_UP = '<svg viewBox="0 0 24 24" width="13" height="13"><path d="M12 18V7M7 12l5-5 5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var I_DOWN = '<svg viewBox="0 0 24 24" width="13" height="13"><path d="M12 6v11M7 12l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function paint(el){
   var p = Math.round(el.value*100);
-  el.style.background = "linear-gradient(to right,#ff8fb1 "+p+"%,#f3f0f1 "+p+"%)";
+  el.style.background = "linear-gradient(to right,#f2a7c3 "+p+"%,#f1ecf7 "+p+"%)";
 }
-function updEmpty(){
-  $("emptyA").hidden = tracks.length > 0;
-  $("emptyV").hidden = videos.length > 0;
-}
+function loadK(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}"); }catch(e){ return {}; } }
+function saveK(k,o){ try{ localStorage.setItem(k, JSON.stringify(o)); }catch(e){} }
 
-/* ---------- 进门 ---------- */
-var ANSWERS = ["是","当然","当然是","你当然是"];
+/* ============ 入场 ============ */
+var ANSW_CN = ["是","是的","当然","当然是","你当然是","对","好"];
+var ANSW_EN = ["yes","y","yep","yeah","of course","course","sure","indeed","absolutely","ok"];
+
 function gatePass(){
-  var v = (($("gateIn").value||"")+"").replace(/[\s\u3000，。！!？?~～.、,]/g,"");
-  for (var i=0;i<ANSWERS.length;i++){ if (v===ANSWERS[i]) return true; }
+  var raw = (($("gateIn").value||"")+"").toLowerCase()
+    .replace(/[\s\u3000，。！!？?~～.、,'"]/g,"");
+  for (var i=0;i<ANSW_CN.length;i++) if (raw === ANSW_CN[i]) return true;
+  for (var j=0;j<ANSW_EN.length;j++)
+    if (raw === ANSW_EN[j].replace(/\s/g,"")) return true;
   return false;
 }
 function showThanks(){
@@ -615,10 +740,11 @@ function showThanks(){
 $("gateBtn").onclick = function(){
   if (gatePass()){
     $("gate").classList.add("hide");
-    $("gateMsg").textContent = "";
+    $("gateMsg").innerHTML = "";
     showThanks();
   } else {
-    $("gateMsg").textContent = "你等着，我这就顺着网线过来找你 🔌";
+    $("gateMsg").innerHTML = '你等着，我这就顺着网线过来找你 🔌'
+      + '<span class="en">Wait there — I am coming through the wire.</span>';
     var c = document.querySelector(".gate-card");
     c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
     $("gateIn").value = ""; $("gateIn").focus();
@@ -629,291 +755,336 @@ $("gateIn").addEventListener("keydown", function(e){
 });
 if (!ASK_ON_START){ $("gate").classList.add("hide"); $("picker").hidden = false; }
 
-/* ---------- 视图切换 ---------- */
-function showView(which){
+/* ============ 视图切换 ============ */
+var VIEWS = ["viewNight","viewShadow","viewVeil"];
+function showView(id){
   $("picker").hidden = true;
-  $("viewAudio").hidden = (which !== "audio");
-  $("viewVideo").hidden = (which !== "video");
+  for (var i=0;i<VIEWS.length;i++) $(VIEWS[i]).hidden = (VIEWS[i] !== id);
   window.scrollTo({top:0, behavior:"auto"});
 }
-$("toAudio").onclick = function(){ showView("audio"); };
-$("toVideo").onclick = function(){ showView("video"); };
-$("switchToVideo").onclick = function(){ showView("video"); };
-$("switchToAudio").onclick = function(){ showView("audio"); };
+function showPicker(){
+  for (var i=0;i<VIEWS.length;i++) $(VIEWS[i]).hidden = true;
+  $("picker").hidden = false;
+  window.scrollTo({top:0, behavior:"auto"});
+}
+$("toNight").onclick  = function(){ showView("viewNight"); };
+$("toShadow").onclick = function(){ showView("viewShadow"); };
+$("toVeil").onclick   = function(){ showView("viewVeil"); };
+$("n-back").onclick = showPicker;
+$("v-back").onclick = showPicker;
+$("s-back").onclick = showPicker;
 
-/* ---------- 防误刷新 ---------- */
+/* ============ 防误刷新 ============ */
 window.addEventListener("beforeunload", function(e){
-  if (tracks.length > 0 || videos.length > 0){
+  if (window.__hasContent && window.__hasContent()){
     e.preventDefault();
-    e.returnValue = "名单里还有内容，确定要离开么？";
+    e.returnValue = "名单里还有内容。要离开这场梦么？";
     return e.returnValue;
   }
 });
 
-/* ---------- 回到顶部 ---------- */
+/* ============ 回到顶部 ============ */
 window.addEventListener("scroll", function(){
   $("top").classList.toggle("show", window.scrollY > 260);
 }, { passive:true });
 $("top").onclick = function(){
-  try { window.scrollTo({top:0, behavior:"smooth"}); } catch(e){ window.scrollTo(0,0); }
+  try{ window.scrollTo({top:0,behavior:"smooth"}); }catch(e){ window.scrollTo(0,0); }
 };
 
 /* ============================================================
-   音乐会
+   共用的「多轨音乐会」引擎（夜乐 / 纱后）
    ============================================================ */
-function syncLockAll(){
-  var b = $("lockall");
-  if (!tracks.length){
-    b.classList.remove("on");
-    b.innerHTML = I_OPEN + "<span>全部封印</span>";
-    return;
-  }
-  var all = true;
-  for (var i=0;i<tracks.length;i++){ if (!tracks[i].v.disabled){ all=false; break; } }
-  b.classList.toggle("on", all);
-  b.innerHTML = all
-    ? (I_LOCK + "<span>尽数解封</span>")
-    : (I_OPEN + "<span>全部封印</span>");
-}
+function makeConcert(pre, KEY, DEF){
+  var g = function(s){ return $(pre + "-" + s); };
+  var tracks = [];
 
-function addFiles(fs){
-  var arr = [];
-  for (var i=0;i<fs.length;i++) arr.push(fs[i]);
-  if (!arr.length) return;
-  $("msg").textContent = "乐手正在入场……";
-  setTimeout(function(){ doAddFiles(arr); }, 45);
-}
-
-function doAddFiles(fs){
-  var cfg = loadK(KEY_A);
-  for (var i=0;i<fs.length;i++){
-    (function(file){
-      var id = file.name + "|" + file.size;
-      for (var k=0;k<tracks.length;k++){ if (tracks[k].id === id) return; }
-
-      var url = URL.createObjectURL(file);
-      var row = document.createElement("div"); row.className = "row";
-
-      var cb = document.createElement("input");
-      cb.type="checkbox"; cb.checked=true; cb.className="cb";
-
-      var nm = document.createElement("span");
-      nm.className="name nm"; nm.textContent=file.name; nm.title=file.name;
-
-      var bt = document.createElement("button");
-      bt.className="pbtn pb"; bt.title="单独听这一位"; bt.innerHTML=I_PLAY;
-
-      var vo = document.createElement("input");
-      vo.type="range"; vo.min=0; vo.max=1; vo.step=0.01; vo.className="vo";
-      vo.value = (cfg.vol && cfg.vol[id] !== undefined) ? cfg.vol[id] : DEF_A;
-
-      var vn = document.createElement("span");
-      vn.className="vn"; vn.textContent = Math.round(vo.value*100)+"%";
-      vn.title="点数字可以直接输入"; paint(vo);
-
-      var q5 = document.createElement("button");
-      q5.className="q5"; q5.textContent = Math.round(QUICK*100)+"%";
-      q5.title="嘘……";
-
-      var lk = document.createElement("button");
-      lk.className="lk"; lk.title="封印这一位的声音";
-
-      var dl = document.createElement("button");
-      dl.className="dl"; dl.title="退场"; dl.innerHTML=I_TRASH;
-
-      var au = new Audio(url);
-      au.loop = $("loop").checked;
-      au.volume = Math.min(1, vo.value * $("master").value);
-
-      var rec = { id:id, c:cb, a:au, v:vo, n:vn, l:lk, url:url };
-
-      vo.oninput = function(){
-        au.volume = Math.min(1, vo.value * $("master").value);
-        vn.textContent = Math.round(vo.value*100)+"%";
-        paint(vo);
-        var c = loadK(KEY_A); c.vol = c.vol || {};
-        c.vol[id] = parseFloat(vo.value); saveK(KEY_A, c);
-      };
-      vn.onclick = function(){
-        if (vo.disabled) return;
-        var s = prompt("输入音量（0-100）", Math.round(vo.value*100));
-        if (s===null) return;
-        var n = parseFloat(s); if (isNaN(n)) return;
-        vo.value = Math.max(0, Math.min(100, n))/100;
-        vo.oninput();
-      };
-      q5.onclick = function(){
-        if (vo.disabled) return;
-        vo.value = QUICK; vo.oninput();
-      };
-
-      function setLock(on){
-        vo.disabled = on;
-        vo.style.opacity = on ? .45 : 1;
-        vn.style.opacity = on ? .45 : 1;
-        vn.style.pointerEvents = on ? "none" : "auto";
-        q5.style.opacity = on ? .4 : 1;
-        q5.style.pointerEvents = on ? "none" : "auto";
-        lk.innerHTML = on ? I_LOCK : I_OPEN;
-        lk.classList.toggle("on", on);
-        var c = loadK(KEY_A); c.lock = c.lock || {}; c.lock[id] = !!on;
-        saveK(KEY_A, c); syncLockAll();
-      }
-      rec.setLock = setLock;
-      lk.onclick = function(){ setLock(!vo.disabled); };
-      setLock(!!(cfg.lock && cfg.lock[id]));
-
-      dl.onclick = function(){
-        if (!confirm("要让这一位退场么？\n" + file.name)) return;
-        au.pause(); au.removeAttribute("src");
-        try { URL.revokeObjectURL(url); } catch(e){}
-        if (row.parentNode) row.parentNode.removeChild(row);
-        for (var z=0;z<tracks.length;z++){
-          if (tracks[z]===rec){ tracks.splice(z,1); break; }
-        }
-        $("msg").textContent = "尚有 " + tracks.length + " 位";
-        syncLockAll(); updEmpty();
-      };
-
-      bt.onclick = function(){ if (au.paused){ au.play(); } else { au.pause(); } };
-      au.onplay  = function(){ bt.innerHTML = I_PAUSE; };
-      au.onpause = function(){ bt.innerHTML = I_PLAY; };
-      au.onerror = function(){ nm.textContent = file.name + "（此位无法发声）"; };
-
-      row.appendChild(cb); row.appendChild(nm); row.appendChild(bt);
-      row.appendChild(vo); row.appendChild(vn); row.appendChild(q5);
-      row.appendChild(lk); row.appendChild(dl);
-      $("list").appendChild(row);
-      tracks.push(rec);
-    })(fs[i]);
-  }
-  $("msg").textContent = "节目单已列 " + tracks.length + " 位";
-  syncLockAll(); updEmpty();
-}
-
-$("pick").onclick = function(){ $("f").click(); };
-$("f").onchange = function(e){ var a=e.target.files; addFiles(a); e.target.value=""; };
-
-/* ★ 开幕：错峰起声，避免同时启动的卡顿 */
-$("play").onclick = function(){
-  var sel = [];
-  for (var i=0;i<tracks.length;i++){ if (tracks[i].c.checked) sel.push(tracks[i]); }
-  if (!sel.length){ $("msg").textContent = "尚未有人入选"; return; }
-  var gap = Math.min(45, 1800 / sel.length);
-  for (var j=0;j<sel.length;j++){
-    (function(t, k){
-      setTimeout(function(){ try { t.a.play(); } catch(e){} }, k * gap);
-    })(sel[j], j);
-  }
-  $("msg").textContent = "开幕 —— " + sel.length + " 位正在入场";
-};
-
-$("stop").onclick = function(){
-  for (var i=0;i<tracks.length;i++){ tracks[i].a.pause(); tracks[i].a.currentTime=0; }
-  $("msg").textContent = "全场静默";
-};
-
-$("reset").onclick = function(){
-  var c = loadK(KEY_A); c.vol = c.vol || {}; var n=0;
-  for (var i=0;i<tracks.length;i++){
-    var t = tracks[i]; if (t.v.disabled) continue;
-    t.v.value = DEF_A;
-    t.n.textContent = Math.round(DEF_A*100)+"%";
-    paint(t.v);
-    t.a.volume = Math.min(1, DEF_A * $("master").value);
-    c.vol[t.id] = DEF_A; n++;
-  }
-  saveK(KEY_A, c);
-  $("msg").textContent = n
-    ? "已请 " + n + " 位归位；封印的那几位未动"
-    : "悉数封印，一位未动";
-};
-
-$("lockall").onclick = function(){
-  if (!tracks.length){ $("msg").textContent = "节目单尚空"; return; }
-  var all = true;
-  for (var i=0;i<tracks.length;i++){ if (!tracks[i].v.disabled){ all=false; break; } }
-  var target = !all;
-  for (var j=0;j<tracks.length;j++) tracks[j].setLock(target);
-  syncLockAll();
-  $("msg").textContent = target ? "已悉数封印，无人可动" : "已尽数解封";
-};
-
-$("loop").onchange = function(){
-  var v = this.checked;
-  for (var i=0;i<tracks.length;i++) tracks[i].a.loop = v;
-};
-
-$("master").oninput = function(){
-  var m = this.value;
-  $("mv").textContent = Math.round(m*100)+"%";
-  paint($("master"));
-  for (var i=0;i<tracks.length;i++)
-    tracks[i].a.volume = Math.min(1, tracks[i].v.value * m);
-};
-$("mv").onclick = function(){
-  var s = prompt("输入总音量（0-100）", Math.round($("master").value*100));
-  if (s===null) return;
-  var n = parseFloat(s); if (isNaN(n)) return;
-  $("master").value = Math.max(0, Math.min(100, n))/100;
-  $("master").oninput();
-};
-
-function openCfg(){
-  $("cfgbox").hidden = false;
-  try { $("cfgbox").scrollIntoView({behavior:"smooth",block:"center"}); } catch(e){}
-}
-$("exp").onclick = function(){
-  var o = { vol:{}, lock:{} };
-  for (var i=0;i<tracks.length;i++){
-    o.vol[tracks[i].id] = parseFloat(tracks[i].v.value);
-    if (tracks[i].v.disabled) o.lock[tracks[i].id] = true;
-  }
-  saveK(KEY_A, o);
-  var t = JSON.stringify(o);
-  $("cfg").value = t; openCfg();
-  try { navigator.clipboard.writeText(t); $("msg").textContent="已誊录，并为您另抄一份"; }
-  catch(e){ $("msg").textContent="已誊录，还请您亲自抄一份"; }
-};
-$("imp").onclick = function(){
-  openCfg();
-  $("msg").textContent = "请将咒文贴入此处，再点「照此吟诵」";
-  try { $("cfg").focus(); } catch(e){}
-};
-$("cfgclose").onclick = function(){ $("cfgbox").hidden = true; };
-$("cfgcopy").onclick = function(){
-  var t = $("cfg").value;
-  if (!t){ $("msg").textContent="此处空无一物"; return; }
-  try { navigator.clipboard.writeText(t); $("msg").textContent="已抄入剪贴板"; }
-  catch(e){ $("msg").textContent="未能抄录，劳您手动选取"; }
-};
-$("cfgapply").onclick = function(){
-  try {
-    var o = JSON.parse($("cfg").value);
-    saveK(KEY_A, o);
-    for (var i=0;i<tracks.length;i++){
-      var t = tracks[i];
-      if (o.vol && o.vol[t.id] !== undefined && !t.v.disabled){
-        t.v.value = o.vol[t.id];
-        t.n.textContent = Math.round(t.v.value*100)+"%";
-        paint(t.v);
-        t.a.volume = Math.min(1, t.v.value * $("master").value);
-      }
+  function syncLock(){
+    var b = g("lock");
+    if (!tracks.length){
+      b.classList.remove("on");
+      b.innerHTML = I_OPEN + "<span>全部封印</span>";
+      return;
     }
-    $("msg").textContent = "已照此吟诵，一切如故";
-    $("cfgbox").hidden = true;
-  } catch(e){ $("msg").textContent="此咒文与现况不符，请再验看"; }
-};
+    var all = true;
+    for (var i=0;i<tracks.length;i++){ if (!tracks[i].v.disabled){ all=false; break; } }
+    b.classList.toggle("on", all);
+    b.innerHTML = all ? (I_LOCK + "<span>尽数解封</span>")
+                      : (I_OPEN + "<span>全部封印</span>");
+  }
+  function updEmpty(){ g("empty").hidden = tracks.length > 0; }
+
+  function add(fs){
+    if (!fs.length) return;
+    g("msg").innerHTML = "仙侍正在入席⋯⋯"
+      + '<span class="en">Over hill, over dale⋯</span>';
+    setTimeout(function(){ doAdd(fs); }, 45);
+  }
+
+  function doAdd(fs){
+    var cfg = loadK(KEY);
+    for (var i=0;i<fs.length;i++){
+      (function(file){
+        var id = file.name + "|" + file.size;
+        for (var k=0;k<tracks.length;k++){ if (tracks[k].id === id) return; }
+
+        var url = URL.createObjectURL(file);
+        var row = document.createElement("div"); row.className = "row";
+
+        var cb = document.createElement("input");
+        cb.type="checkbox"; cb.checked=true; cb.className="cb";
+
+        var nm = document.createElement("span");
+        nm.className="name nm"; nm.textContent=file.name; nm.title=file.name;
+
+        var bt = document.createElement("button");
+        bt.className="pbtn pb"; bt.title="只听听这一位 · Only this one"; bt.innerHTML=I_PLAY;
+
+        var vo = document.createElement("input");
+        vo.type="range"; vo.min=0; vo.max=1; vo.step=0.01; vo.className="vo";
+        vo.value = (cfg.vol && cfg.vol[id] !== undefined) ? cfg.vol[id] : DEF;
+
+        var vn = document.createElement("span");
+        vn.className="vn"; vn.textContent = Math.round(vo.value*100)+"%";
+        vn.title="点数字直接输入 · Type a number"; paint(vo);
+
+        var q5 = document.createElement("button");
+        q5.className="q5"; q5.textContent = Math.round(QUICK*100)+"%";
+        q5.title="嘘……";
+
+        var lk = document.createElement("button");
+        lk.className="lk"; lk.title="封印这一位 · Seal this one";
+
+        var dl = document.createElement("button");
+        dl.className="dl"; dl.title="退场 · Withdraw"; dl.innerHTML=I_TRASH;
+
+        var au = new Audio(url);
+        au.loop = g("loop").checked;
+        au.volume = Math.min(1, vo.value * g("master").value);
+
+        var rec = { id:id, c:cb, a:au, v:vo, n:vn, l:lk, url:url };
+
+        vo.oninput = function(){
+          au.volume = Math.min(1, vo.value * g("master").value);
+          vn.textContent = Math.round(vo.value*100)+"%";
+          paint(vo);
+          var c = loadK(KEY); c.vol = c.vol || {};
+          c.vol[id] = parseFloat(vo.value); saveK(KEY, c);
+        };
+        vn.onclick = function(){
+          if (vo.disabled) return;
+          var s = prompt("输入音量（0-100）", Math.round(vo.value*100));
+          if (s===null) return;
+          var n = parseFloat(s); if (isNaN(n)) return;
+          vo.value = Math.max(0, Math.min(100, n))/100;
+          vo.oninput();
+        };
+        q5.onclick = function(){
+          if (vo.disabled) return;
+          vo.value = QUICK; vo.oninput();
+        };
+
+        function setLock(on){
+          vo.disabled = on;
+          vo.style.opacity = on ? .45 : 1;
+          vn.style.opacity = on ? .45 : 1;
+          vn.style.pointerEvents = on ? "none" : "auto";
+          q5.style.opacity = on ? .4 : 1;
+          q5.style.pointerEvents = on ? "none" : "auto";
+          lk.innerHTML = on ? I_LOCK : I_OPEN;
+          lk.classList.toggle("on", on);
+          var c = loadK(KEY); c.lock = c.lock || {}; c.lock[id] = !!on;
+          saveK(KEY, c); syncLock();
+        }
+        rec.setLock = setLock;
+        lk.onclick = function(){ setLock(!vo.disabled); };
+        setLock(!!(cfg.lock && cfg.lock[id]));
+
+        dl.onclick = function(){
+          if (!confirm("要让这一位退场么？\nShall this one withdraw?\n" + file.name)) return;
+          au.pause(); au.removeAttribute("src");
+          try{ URL.revokeObjectURL(url); }catch(e){}
+          if (row.parentNode) row.parentNode.removeChild(row);
+          for (var z=0;z<tracks.length;z++){
+            if (tracks[z]===rec){ tracks.splice(z,1); break; }
+          }
+          g("msg").innerHTML = "尚有 " + tracks.length + " 位"
+            + '<span class="en">' + tracks.length + ' on the roll</span>';
+          syncLock(); updEmpty();
+        };
+
+        bt.onclick = function(){ if (au.paused){ au.play(); } else { au.pause(); } };
+        au.onplay  = function(){ bt.innerHTML = I_PAUSE; };
+        au.onpause = function(){ bt.innerHTML = I_PLAY; };
+        au.onerror = function(){
+          nm.textContent = file.name + "（此位无法发声）";
+          nm.title = "So quick bright things come to confusion.";
+        };
+
+        row.appendChild(cb); row.appendChild(nm); row.appendChild(bt);
+        row.appendChild(vo); row.appendChild(vn); row.appendChild(q5);
+        row.appendChild(lk); row.appendChild(dl);
+        g("list").appendChild(row);
+        tracks.push(rec);
+      })(fs[i]);
+    }
+    g("msg").innerHTML = "名录已列 " + tracks.length + " 位"
+      + '<span class="en">' + tracks.length + ' on the roll</span>';
+    syncLock(); updEmpty();
+  }
+
+  /* —— 事件 —— */
+  g("pick").onclick = function(){ g("file").click(); };
+  g("file").onchange = function(e){
+    var a = []; for (var i=0;i<e.target.files.length;i++) a.push(e.target.files[i]);
+    e.target.value = ""; add(a);
+  };
+
+  g("play").onclick = function(){
+    var sel = [];
+    for (var i=0;i<tracks.length;i++){ if (tracks[i].c.checked) sel.push(tracks[i]); }
+    if (!sel.length){
+      g("msg").innerHTML = "尚未有人入选<span class=\"en\">None chosen yet</span>";
+      return;
+    }
+    var gap = Math.min(45, 1800 / sel.length);
+    for (var j=0;j<sel.length;j++){
+      (function(t, k){
+        setTimeout(function(){ try{ t.a.play(); }catch(e){} }, k * gap);
+      })(sel[j], j);
+    }
+    g("msg").innerHTML = "起乐 —— " + sel.length + " 位正在入席"
+      + '<span class="en">I pray thee, gentle mortal, sing again.</span>';
+  };
+
+  g("stop").onclick = function(){
+    for (var i=0;i<tracks.length;i++){ tracks[i].a.pause(); tracks[i].a.currentTime=0; }
+    g("msg").innerHTML = "全场静默<span class=\"en\">So, good night unto you all.</span>";
+  };
+
+  g("reset").onclick = function(){
+    var c = loadK(KEY); c.vol = c.vol || {}; var n=0;
+    for (var i=0;i<tracks.length;i++){
+      var t = tracks[i]; if (t.v.disabled) continue;
+      t.v.value = DEF;
+      t.n.textContent = Math.round(DEF*100)+"%";
+      paint(t.v);
+      t.a.volume = Math.min(1, DEF * g("master").value);
+      c.vol[t.id] = DEF; n++;
+    }
+    saveK(KEY, c);
+    g("msg").innerHTML = (n
+      ? "已请 " + n + " 位归位；封印的那几位未动"
+      : "悉数封印，一位未动")
+      + '<span class="en">Every fairy take his gait.</span>';
+  };
+
+  g("lock").onclick = function(){
+    if (!tracks.length){
+      g("msg").innerHTML = "名录尚空<span class=\"en\">The roll is empty</span>";
+      return;
+    }
+    var all = true;
+    for (var i=0;i<tracks.length;i++){ if (!tracks[i].v.disabled){ all=false; break; } }
+    var target = !all;
+    for (var j=0;j<tracks.length;j++) tracks[j].setLock(target);
+    syncLock();
+    g("msg").innerHTML = target
+      ? '已悉数封印，无人可动<span class="en">Sleep thou.</span>'
+      : '已尽数解封<span class="en">Awake.</span>';
+  };
+
+  g("loop").onchange = function(){
+    var v = this.checked;
+    for (var i=0;i<tracks.length;i++) tracks[i].a.loop = v;
+  };
+
+  g("master").oninput = function(){
+    var m = this.value;
+    g("mv").textContent = Math.round(m*100)+"%";
+    paint(g("master"));
+    for (var i=0;i<tracks.length;i++)
+      tracks[i].a.volume = Math.min(1, tracks[i].v.value * m);
+  };
+  g("mv").onclick = function(){
+    var s = prompt("输入总音量（0-100）", Math.round(g("master").value*100));
+    if (s===null) return;
+    var n = parseFloat(s); if (isNaN(n)) return;
+    g("master").value = Math.max(0, Math.min(100, n))/100;
+    g("master").oninput();
+  };
+
+  g("exp").onclick = function(){
+    var o = { vol:{}, lock:{} };
+    for (var i=0;i<tracks.length;i++){
+      o.vol[tracks[i].id] = parseFloat(tracks[i].v.value);
+      if (tracks[i].v.disabled) o.lock[tracks[i].id] = true;
+    }
+    saveK(KEY, o);
+    var t = JSON.stringify(o);
+    g("cfg").value = t;
+    g("cfgbox").hidden = false;
+    try{ g("cfgbox").scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){}
+    try{ navigator.clipboard.writeText(t);
+      g("msg").innerHTML = '已誊录，并为您另抄一份<span class="en">The poet\'s pen turns them to shapes.</span>'; }
+    catch(e){ g("msg").innerHTML = '已誊录，还请您亲自抄一份<span class="en">Written down.</span>'; }
+  };
+  g("imp").onclick = function(){
+    g("cfgbox").hidden = false;
+    try{ g("cfgbox").scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){}
+    g("msg").innerHTML = '请将咒文贴入此处，再点「照此吟诵」<span class="en">Paste it, then recall.</span>';
+    try{ g("cfg").focus(); }catch(e){}
+  };
+  g("cfgclose").onclick = function(){ g("cfgbox").hidden = true; };
+  g("cfgcopy").onclick = function(){
+    var t = g("cfg").value;
+    if (!t){ g("msg").textContent = "此处空无一物"; return; }
+    try{ navigator.clipboard.writeText(t); g("msg").textContent = "已抄入剪贴板"; }
+    catch(e){ g("msg").textContent = "未能抄录，劳您手动选取"; }
+  };
+  g("cfgapply").onclick = function(){
+    try{
+      var o = JSON.parse(g("cfg").value);
+      saveK(KEY, o);
+      for (var i=0;i<tracks.length;i++){
+        var t = tracks[i];
+        if (o.vol && o.vol[t.id] !== undefined && !t.v.disabled){
+          t.v.value = o.vol[t.id];
+          t.n.textContent = Math.round(t.v.value*100)+"%";
+          paint(t.v);
+          t.a.volume = Math.min(1, t.v.value * g("master").value);
+        }
+      }
+      g("msg").innerHTML = '已照此吟诵，一切如故<span class="en">And as imagination bodies forth.</span>';
+      g("cfgbox").hidden = true;
+    }catch(e){ g("msg").textContent = "此咒文与现况不符，请再验看"; }
+  };
+
+  paint(g("master"));
+  syncLock(); updEmpty();
+
+  return {
+    add: add,
+    count: function(){ return tracks.length; }
+  };
+}
+
+var NIGHT = makeConcert("n", "night.v1", DEF_A);
+var VEIL  = makeConcert("s", "veil.v1", DEF_A);
 
 /* ============================================================
-   放映厅
+   影戏
    ============================================================ */
+var videos = [], curIdx = 0, vLocked = false, vErrRun = 0;
+
+function vPaint(el){
+  var p = Math.round(el.value*100);
+  el.style.background = "linear-gradient(to right,#f2a7c3 "+p+"%,#f1ecf7 "+p+"%)";
+}
 function vSyncLock(){
-  var b = $("vlock");
+  var b = $("v-lock");
   b.classList.toggle("on", vLocked);
-  b.innerHTML = vLocked
-    ? (I_LOCK + "<span>尽数解封</span>")
-    : (I_OPEN + "<span>全部封印</span>");
+  b.innerHTML = vLocked ? (I_LOCK + "<span>尽数解封</span>")
+                        : (I_OPEN + "<span>全部封印</span>");
   for (var i=0;i<videos.length;i++){
     var r = videos[i];
     r.v.disabled = vLocked;
@@ -922,40 +1093,34 @@ function vSyncLock(){
     r.n.style.pointerEvents = vLocked ? "none" : "auto";
     r.q.style.opacity = vLocked ? .4 : 1;
     r.q.style.pointerEvents = vLocked ? "none" : "auto";
-    r.u.disabled = vLocked;
-    r.d.disabled = vLocked;
-    r.x.disabled = vLocked;
+    r.u.disabled = vLocked; r.d.disabled = vLocked; r.x.disabled = vLocked;
   }
-  var c = loadK(KEY_V); c.locked = vLocked; saveK(KEY_V, c);
+  var c = loadK("shadow.v1"); c.locked = vLocked; saveK("shadow.v1", c);
 }
-
-function renderVList(){
-  var L = $("vlist");
+function vRender(){
+  var L = $("v-list");
   L.innerHTML = "";
   for (var i=0;i<videos.length;i++){
     videos[i].idx.textContent = (i+1);
     L.appendChild(videos[i].row);
   }
-  $("vmsg").textContent = "共 " + videos.length + " 部在册";
-  updEmpty();
+  $("v-msg").innerHTML = "共 " + videos.length + " 部在册"
+    + '<span class="en">' + videos.length + ' in the playbill</span>';
+  $("v-empty").hidden = videos.length > 0;
 }
-
-function saveVOrder(){
+function vSaveOrder(){
   var order = [];
   for (var i=0;i<videos.length;i++) order.push(videos[i].id);
-  var c = loadK(KEY_V); c.order = order; saveK(KEY_V, c);
+  var c = loadK("shadow.v1"); c.order = order; saveK("shadow.v1", c);
 }
-
-function addVideos(fs){
-  var arr = [];
-  for (var i=0;i<fs.length;i++) arr.push(fs[i]);
-  if (!arr.length) return;
-  $("vmsg").textContent = "银幕正在亮起……";
-  setTimeout(function(){ doAddVideos(arr); }, 45);
+function vAdd(fs){
+  if (!fs.length) return;
+  $("v-msg").innerHTML = "月色正在落下⋯⋯"
+    + '<span class="en">The moon is falling⋯</span>';
+  setTimeout(function(){ vDoAdd(fs); }, 45);
 }
-
-function doAddVideos(fs){
-  var cfg = loadK(KEY_V);
+function vDoAdd(fs){
+  var cfg = loadK("shadow.v1");
   for (var i=0;i<fs.length;i++){
     (function(file){
       var id = file.name + "|" + file.size;
@@ -963,16 +1128,14 @@ function doAddVideos(fs){
 
       var url = URL.createObjectURL(file);
       var row = document.createElement("div"); row.className = "vrow";
-
       var idx = document.createElement("span"); idx.className="vidx";
       var nm  = document.createElement("span"); nm.className="name vnm";
       nm.textContent = file.name; nm.title = file.name;
 
       var u = document.createElement("button");
-      u.className="vup"; u.title="前移一位"; u.innerHTML=I_UP;
-
+      u.className="vup"; u.title="前移一位 · Up"; u.innerHTML=I_UP;
       var d = document.createElement("button");
-      d.className="vdn"; d.title="后移一位"; d.innerHTML=I_DOWN;
+      d.className="vdn"; d.title="后移一位 · Down"; d.innerHTML=I_DOWN;
 
       var v = document.createElement("input");
       v.type="range"; v.min=0; v.max=1; v.step=0.01; v.className="vvo";
@@ -980,25 +1143,25 @@ function doAddVideos(fs){
 
       var n = document.createElement("span");
       n.className="vn vvn"; n.textContent = Math.round(v.value*100)+"%";
-      paint(v);
+      vPaint(v);
 
       var q = document.createElement("button");
       q.className="q5"; q.textContent = Math.round(QUICK*100)+"%";
       q.title = "嘘……";
 
       var x = document.createElement("button");
-      x.className="dl vdl"; x.title="退场"; x.innerHTML=I_TRASH;
+      x.className="dl vdl"; x.title="退场 · Withdraw"; x.innerHTML=I_TRASH;
 
       var rec = { id:id, name:file.name, url:url, row:row, idx:idx,
                   v:v, n:n, q:q, u:u, d:d, x:x };
 
       v.oninput = function(){
         n.textContent = Math.round(v.value*100)+"%";
-        paint(v);
+        vPaint(v);
         if (curIdx === videos.indexOf(rec))
-          $("vplayer").volume = Math.min(1, v.value * $("vmaster").value);
-        var c = loadK(KEY_V); c.vol = c.vol || {};
-        c.vol[id] = parseFloat(v.value); saveK(KEY_V, c);
+          $("v-player").volume = Math.min(1, v.value * $("v-master").value);
+        var c = loadK("shadow.v1"); c.vol = c.vol || {};
+        c.vol[id] = parseFloat(v.value); saveK("shadow.v1", c);
       };
       n.onclick = function(){
         if (v.disabled) return;
@@ -1008,36 +1171,35 @@ function doAddVideos(fs){
         v.value = Math.max(0, Math.min(100, m))/100;
         v.oninput();
       };
-      q.onclick = function(){
-        if (v.disabled) return;
-        v.value = QUICK; v.oninput();
-      };
+      q.onclick = function(){ if (v.disabled) return; v.value = QUICK; v.oninput(); };
 
       u.onclick = function(){
         var i2 = videos.indexOf(rec);
-        if (i2 > 0){ videos.splice(i2,1); videos.splice(i2-1,0,rec); renderVList(); saveVOrder(); }
+        if (i2 > 0){ videos.splice(i2,1); videos.splice(i2-1,0,rec); vRender(); vSaveOrder(); }
       };
       d.onclick = function(){
         var i2 = videos.indexOf(rec);
-        if (i2 < videos.length-1){ videos.splice(i2,1); videos.splice(i2+1,0,rec); renderVList(); saveVOrder(); }
+        if (i2 < videos.length-1){
+          videos.splice(i2,1); videos.splice(i2+1,0,rec); vRender(); vSaveOrder();
+        }
       };
       x.onclick = function(){
-        if (!confirm("要让这一部退场么？\n" + file.name)) return;
+        if (!confirm("要让这一部退场么？\nShall this one withdraw?\n" + file.name)) return;
         var i2 = videos.indexOf(rec);
         var cur = (curIdx === i2);
         videos.splice(i2,1);
-        try { URL.revokeObjectURL(url); } catch(e){}
+        try{ URL.revokeObjectURL(url); }catch(e){}
         if (row.parentNode) row.parentNode.removeChild(row);
-        if (cur){ $("vplayer").pause(); $("vplayer").removeAttribute("src"); }
+        if (cur){ $("v-player").pause(); $("v-player").removeAttribute("src"); }
         if (curIdx >= videos.length) curIdx = 0;
-        renderVList(); saveVOrder();
+        vRender(); vSaveOrder();
       };
 
       row.appendChild(idx); row.appendChild(nm);
       row.appendChild(u); row.appendChild(d);
       row.appendChild(v); row.appendChild(n); row.appendChild(q);
       row.appendChild(x);
-      $("vlist").appendChild(row);
+      $("v-list").appendChild(row);
       videos.push(rec);
     })(fs[i]);
   }
@@ -1050,13 +1212,16 @@ function doAddVideos(fs){
       return ia - ib;
     });
   }
-  renderVList();
+  vRender();
   vLocked = !!cfg.locked;
   vSyncLock();
 }
 
-$("vpick").onclick = function(){ $("vf").click(); };
-$("vf").onchange = function(e){ var a=e.target.files; addVideos(a); e.target.value=""; };
+$("v-pick").onclick = function(){ $("v-file").click(); };
+$("v-file").onchange = function(e){
+  var a = []; for (var i=0;i<e.target.files.length;i++) a.push(e.target.files[i]);
+  e.target.value = ""; vAdd(a);
+};
 
 function vPlayAt(i){
   if (!videos.length) return;
@@ -1064,99 +1229,100 @@ function vPlayAt(i){
   if (i >= videos.length) i = 0;
   curIdx = i;
   var rec = videos[i];
-  $("vstage").classList.add("on");
-  $("vplayer").src = rec.url;
-  $("vplayer").volume = Math.min(1, rec.v.value * $("vmaster").value);
-  $("vnow").textContent = "正在上演 " + (i+1) + " / " + videos.length + " · " + rec.name;
-  $("vplayer").play().catch(function(){});
+  $("v-stage").classList.add("on");
+  $("v-player").src = rec.url;
+  $("v-player").volume = Math.min(1, rec.v.value * $("v-master").value);
+  $("v-now").innerHTML = "正在上演 " + (i+1) + " / " + videos.length + " · " + rec.name
+    + '<span class="en">While these visions did appear.</span>';
+  $("v-player").play().catch(function(){});
 }
-
-$("vplay").onclick = function(){
-  if (!videos.length){ $("vmsg").textContent = "片单尚空"; return; }
+$("v-play").onclick = function(){
+  if (!videos.length){
+    $("v-msg").innerHTML = '戏目尚空<span class="en">No play is set tonight</span>';
+    return;
+  }
   vPlayAt(Math.min(curIdx, videos.length-1));
 };
-$("vstop").onclick = function(){
-  $("vplayer").pause();
-  $("vplayer").currentTime = 0;
-  $("vnow").textContent = "已经散场";
+$("v-stop").onclick = function(){
+  $("v-player").pause();
+  $("v-player").currentTime = 0;
+  $("v-now").innerHTML = '已经散场<span class="en">And this weak and idle theme, no more yielding but a dream.</span>';
 };
-
-$("vplayer").addEventListener("ended", function(){ vPlayAt(curIdx + 1); });
-$("vplayer").addEventListener("playing", function(){ vErrRun = 0; });
-$("vplayer").addEventListener("error", function(){
+$("v-player").addEventListener("ended", function(){ vPlayAt(curIdx + 1); });
+$("v-player").addEventListener("playing", function(){ vErrRun = 0; });
+$("v-player").addEventListener("error", function(){
   if (!videos.length) return;
   var rec = videos[curIdx];
   if (rec){
     var el = rec.row.querySelector(".vnm");
-    el.style.color = "#e14e78";
-    el.title = "此片编码不为本机所识，转为 MP4（H.264）即可";
+    el.style.color = "#e07aa4";
+    el.title = "So quick bright things come to confusion. —— 此片编码不为本机所识，转为 MP4（H.264）即可。";
   }
   vErrRun++;
   if (vErrRun >= videos.length){
-    $("vnow").textContent = "全场无一可演：编码不为本机所识，建议转为 MP4";
+    $("v-now").innerHTML = '全场无一可演<span class="en">So quick bright things come to confusion.</span>';
     vErrRun = 0; return;
   }
   setTimeout(function(){ vPlayAt(curIdx + 1); }, 220);
 });
-
-$("vlock").onclick = function(){
-  if (!videos.length){ $("vmsg").textContent = "片单尚空"; return; }
-  vLocked = !vLocked;
-  vSyncLock();
-  $("vmsg").textContent = vLocked
-    ? "次序、音量、退场，一并封印"
-    : "已尽数解封";
+$("v-lock").onclick = function(){
+  if (!videos.length){
+    $("v-msg").innerHTML = '戏目尚空<span class="en">The playbill is empty</span>';
+    return;
+  }
+  vLocked = !vLocked; vSyncLock();
+  $("v-msg").innerHTML = vLocked
+    ? '次序、音量、退场，一并封印<span class="en">Sleep thou.</span>'
+    : '已尽数解封<span class="en">Awake.</span>';
 };
-
-$("vmaster").oninput = function(){
+$("v-master").oninput = function(){
   var m = this.value;
-  $("vmv").textContent = Math.round(m*100)+"%";
-  paint($("vmaster"));
+  $("v-mv").textContent = Math.round(m*100)+"%";
+  vPaint($("v-master"));
   if (videos.length){
     var rec = videos[curIdx];
-    if (rec) $("vplayer").volume = Math.min(1, rec.v.value * m);
+    if (rec) $("v-player").volume = Math.min(1, rec.v.value * m);
   }
 };
-$("vmv").onclick = function(){
-  var s = prompt("输入总音量（0-100）", Math.round($("vmaster").value*100));
+$("v-mv").onclick = function(){
+  var s = prompt("输入总音量（0-100）", Math.round($("v-master").value*100));
   if (s===null) return;
   var n = parseFloat(s); if (isNaN(n)) return;
-  $("vmaster").value = Math.max(0, Math.min(100, n))/100;
-  $("vmaster").oninput();
+  $("v-master").value = Math.max(0, Math.min(100, n))/100;
+  $("v-master").oninput();
 };
-
-function openVCfg(){
-  $("vcfgbox").hidden = false;
-  try { $("vcfgbox").scrollIntoView({behavior:"smooth",block:"center"}); } catch(e){}
-}
-$("vexp").onclick = function(){
+$("v-exp").onclick = function(){
   var order = [], vol = {};
   for (var i=0;i<videos.length;i++){
     order.push(videos[i].id);
     vol[videos[i].id] = parseFloat(videos[i].v.value);
   }
   var o = { order: order, vol: vol, locked: vLocked };
-  saveK(KEY_V, o);
+  saveK("shadow.v1", o);
   var t = JSON.stringify(o);
-  $("vcfg").value = t; openVCfg();
-  try { navigator.clipboard.writeText(t); $("vmsg").textContent="已誊录，并为您另抄一份"; }
-  catch(e){ $("vmsg").textContent="已誊录，还请您亲自抄一份"; }
+  $("v-cfg").value = t;
+  $("v-cfgbox").hidden = false;
+  try{ $("v-cfgbox").scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){}
+  try{ navigator.clipboard.writeText(t);
+    $("v-msg").innerHTML = '已誊录，并为您另抄一份<span class="en">Written &amp; copied.</span>'; }
+  catch(e){ $("v-msg").innerHTML = '已誊录，还请您亲自抄一份<span class="en">Written down.</span>'; }
 };
-$("vimp").onclick = function(){
-  openVCfg();
-  $("vmsg").textContent = "请将咒文贴入此处，再点「照此吟诵」";
-  try { $("vcfg").focus(); } catch(e){}
+$("v-imp").onclick = function(){
+  $("v-cfgbox").hidden = false;
+  try{ $("v-cfgbox").scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){}
+  $("v-msg").innerHTML = '请将咒文贴入此处，再点「照此吟诵」<span class="en">Paste it, then recall.</span>';
+  try{ $("v-cfg").focus(); }catch(e){}
 };
-$("vcfgclose").onclick = function(){ $("vcfgbox").hidden = true; };
-$("vcfgcopy").onclick = function(){
-  var t = $("vcfg").value;
-  if (!t){ $("vmsg").textContent="此处空无一物"; return; }
-  try { navigator.clipboard.writeText(t); $("vmsg").textContent="已抄入剪贴板"; }
-  catch(e){ $("vmsg").textContent="未能抄录，劳您手动选取"; }
+$("v-cfgclose").onclick = function(){ $("v-cfgbox").hidden = true; };
+$("v-cfgcopy").onclick = function(){
+  var t = $("v-cfg").value;
+  if (!t){ $("v-msg").textContent = "此处空无一物"; return; }
+  try{ navigator.clipboard.writeText(t); $("v-msg").textContent = "已抄入剪贴板"; }
+  catch(e){ $("v-msg").textContent = "未能抄录，劳您手动选取"; }
 };
-$("vcfgapply").onclick = function(){
-  try {
-    var o = JSON.parse($("vcfg").value);
+$("v-cfgapply").onclick = function(){
+  try{
+    var o = JSON.parse($("v-cfg").value);
     if (o.order && o.order.length){
       videos.sort(function(a,b){
         var ia = o.order.indexOf(a.id), ib = o.order.indexOf(b.id);
@@ -1164,76 +1330,84 @@ $("vcfgapply").onclick = function(){
         if (ib < 0) ib = 1e9;
         return ia - ib;
       });
-      renderVList();
+      vRender();
     }
     for (var i=0;i<videos.length;i++){
       var r = videos[i];
       if (o.vol && o.vol[r.id] !== undefined && !r.v.disabled){
         r.v.value = o.vol[r.id];
         r.n.textContent = Math.round(r.v.value*100)+"%";
-        paint(r.v);
+        vPaint(r.v);
       }
     }
     if (typeof o.locked === "boolean"){ vLocked = o.locked; vSyncLock(); }
-    saveK(KEY_V, o);
-    $("vmsg").textContent = "已照此吟诵，一切如故";
-    $("vcfgbox").hidden = true;
-  } catch(e){ $("vmsg").textContent="此咒文与现况不符，请再验看"; }
+    saveK("shadow.v1", o);
+    $("v-msg").innerHTML = '已照此吟诵，一切如故<span class="en">All restored.</span>';
+    $("v-cfgbox").hidden = true;
+  }catch(e){ $("v-msg").textContent = "此咒文与现况不符，请再验看"; }
 };
 
-/* ============================================================
-   全页面拖拽
-   ============================================================ */
-function currentMode(){ return $("viewVideo").hidden ? "audio" : "video"; }
+/* ============ 全页面拖拽 ============ */
+function currentView(){
+  if (!$("viewNight").hidden) return "night";
+  if (!$("viewShadow").hidden) return "shadow";
+  if (!$("viewVeil").hidden) return "veil";
+  return "none";
+}
 document.addEventListener("dragover", function(e){
   e.preventDefault();
-  var h = currentMode() === "video" ? $("vdrophint") : $("drophint");
+  var v = currentView();
+  var h = v==="night" ? $("n-drophint") : v==="shadow" ? $("v-drophint")
+        : v==="veil" ? $("s-drophint") : null;
   if (h) h.classList.add("hot");
 });
 document.addEventListener("dragleave", function(e){
   if (e.relatedTarget === null){
-    $("drophint").classList.remove("hot");
-    $("vdrophint").classList.remove("hot");
+    $("n-drophint").classList.remove("hot");
+    $("v-drophint").classList.remove("hot");
+    $("s-drophint").classList.remove("hot");
   }
 });
 document.addEventListener("drop", function(e){
   e.preventDefault();
-  $("drophint").classList.remove("hot");
-  $("vdrophint").classList.remove("hot");
+  $("n-drophint").classList.remove("hot");
+  $("v-drophint").classList.remove("hot");
+  $("s-drophint").classList.remove("hot");
   if (!e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
-  if (currentMode() === "video") addVideos(e.dataTransfer.files);
-  else addFiles(e.dataTransfer.files);
+  var fs = []; for (var i=0;i<e.dataTransfer.files.length;i++) fs.push(e.dataTransfer.files[i]);
+  var v = currentView();
+  if (v === "night") NIGHT.add(fs);
+  else if (v === "shadow") vAdd(fs);
+  else if (v === "veil") VEIL.add(fs);
 });
 
-/* ============================================================
-   初始化
-   ============================================================ */
-paint($("master"));
-paint($("vmaster"));
-syncLockAll();
+/* ============ 是否有内容（供离开提醒） ============ */
+window.__hasContent = function(){
+  return NIGHT.count() > 0 || VEIL.count() > 0 || videos.length > 0;
+};
+
+/* ============ 初始化 ============ */
+vPaint($("v-master"));
 vSyncLock();
-updEmpty();
+vRender();
 </script>
 
 <script>
-/* ================= 自动更新机制 ================= */
+/* ================= 自动更新 ================= */
 if ("serviceWorker" in navigator) {
   var hadController = !!navigator.serviceWorker.controller;
   var reloaded = false;
-
   navigator.serviceWorker.addEventListener("controllerchange", function(){
     if (!hadController || reloaded) return;
     reloaded = true;
     location.reload();
   });
-
   window.addEventListener("load", function(){
     navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
       .then(function(reg){
-        try { reg.update(); } catch(e){}
-        setInterval(function(){ try { reg.update(); } catch(e){} }, 30000);
-      })
-      .catch(function(){});
+        try{ reg.update(); }catch(e){}
+        setInterval(function(){ try{ reg.update(); }catch(e){} }, 30000);
+      }).catch(function(){});
   });
 }
 </script>
