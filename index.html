@@ -180,8 +180,9 @@ button.q5:hover{background:var(--lilac-soft);border-color:var(--lilac)}
 #v-now{font-size:13px;font-weight:600;color:var(--rose-deep);
   background:var(--pearl);padding:11px 16px;letter-spacing:.3px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#v-now .en{font-family:Georgia,serif;font-style:italic;font-weight:400;
-  color:var(--plum-soft);font-size:11px;margin-left:8px}
+#v-now .en{display:block;margin-top:4px;white-space:normal;
+  font-family:Georgia,serif;font-style:italic;font-weight:400;
+  color:var(--plum-soft);font-size:11px}
 
 /* ============ 表单 ============ */
 input[type=checkbox]{accent-color:var(--rose);width:18px;height:18px;
@@ -205,7 +206,8 @@ input[type=range]:disabled{cursor:not-allowed}
 
 #n-msg,#s-msg,#v-msg{font-size:12.5px;color:var(--rose-deep);
   font-weight:600;letter-spacing:.3px;line-height:1.7}
-#n-msg .en,#s-msg .en,#v-msg .en{color:var(--plum-soft);font-weight:400;
+#n-msg .en,#s-msg .en,#v-msg .en{display:block;margin-top:3px;
+  color:var(--plum-soft);font-weight:400;line-height:1.6;
   font-family:Georgia,serif;font-style:italic;font-size:11px}
 ::placeholder{color:#cbbcd8}
 
@@ -292,10 +294,11 @@ input[type=range]:disabled{cursor:not-allowed}
 
 /* ============ 仙境大厅 ============ */
 #picker{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;padding:28px;overflow:auto;
+  align-items:center;justify-content:flex-start;
+  padding:28px 24px 36px;overflow-y:auto;overflow-x:hidden;
   background:linear-gradient(165deg,#f3e6f7 0%,#fdfbff 52%,#fdeef4 100%)}
 #picker.hide{display:none}
-.pick-head{text-align:center;margin-bottom:8px}
+.pick-head{text-align:center;margin-top:auto;margin-bottom:8px}
 .pick-title{font-size:clamp(20px,3.2vw,26px);font-weight:800;
   color:var(--plum);letter-spacing:2px;margin:0 0 5px}
 .pick-title .en{display:block;font-size:13px;font-weight:400;
@@ -306,8 +309,9 @@ input[type=range]:disabled{cursor:not-allowed}
   color:var(--rose-deep);letter-spacing:.4px}
 .pick-epi .t{font-size:11.5px;color:#b8aac4;letter-spacing:.4px;margin-top:2px}
 
-.pick-row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
-.pick-card{width:262px;padding:28px 22px 22px;border-radius:26px;
+.pick-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;width:100%;max-width:880px}
+.pick-card{width:auto;padding:28px 22px 22px;border-radius:26px;
   background:#fff;border:1.5px solid var(--line);text-align:center;
   cursor:pointer;position:relative;
   box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--lilac-soft),
@@ -333,10 +337,15 @@ input[type=range]:disabled{cursor:not-allowed}
   font-size:11.5px;letter-spacing:.5px}
 .pick-warn .en{display:block;font-weight:400;font-style:italic;
   font-size:10.5px;color:#c3b5cf;font-family:Georgia,serif}
-.pick-foot{margin-top:28px;font-size:12px;font-style:italic;
+.pick-foot{margin-top:28px;margin-bottom:auto;font-size:12px;font-style:italic;
   color:var(--plum-soft);letter-spacing:1px;
   font-family:Georgia,"Times New Roman",serif}
 
+/* 中窄屏：三栏直接变单栏，避免出现 2+1 的错位 */
+@media (max-width:900px){
+  .pick-row{grid-template-columns:1fr;max-width:340px;gap:14px}
+  .pick-card{width:100%}
+}
 /* ============ 手机 ============ */
 @media (max-width:620px){
   #n-bar,#s-bar,#v-bar{display:grid;grid-template-columns:1fr 1fr 1fr;
