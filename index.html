@@ -816,16 +816,32 @@ if (!ASK_ON_START){ $("gate").classList.add("hide"); $("picker").hidden = false;
 
 /* ============ 视图切换 ============ */
 var VIEWS = ["viewNight","viewShadow","viewVeil"];
+function setVeil(on){
+  $("veil").classList.toggle("on", on);
+  document.title = on ? "纱幕垂下 · Veiled" : "仙境 · Fairyland";
+  for (var i=0;i<VIEWS.length;i++){
+    try{ $(VIEWS[i]).inert = on; }catch(e){}
+  }
+}
 function showView(id){
+  setVeil(false);
   $("picker").hidden = true;
   for (var i=0;i<VIEWS.length;i++) $(VIEWS[i]).hidden = (VIEWS[i] !== id);
+  $("uiLock").classList.add("show");
   window.scrollTo({top:0, behavior:"auto"});
 }
 function showPicker(){
+  setVeil(false);
+  $("uiLock").classList.remove("show");
   for (var i=0;i<VIEWS.length;i++) $(VIEWS[i]).hidden = true;
   $("picker").hidden = false;
   window.scrollTo({top:0, behavior:"auto"});
 }
+$("uiLock").onclick = function(){ setVeil(true); };
+$("veilOpen").onclick = function(){ setVeil(false); };
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") setVeil(false);
+});
 $("toNight").onclick  = function(){ showView("viewNight"); };
 $("toShadow").onclick = function(){ showView("viewShadow"); };
 $("toVeil").onclick   = function(){ showView("viewVeil"); };
@@ -837,7 +853,7 @@ $("s-back").onclick = showPicker;
 window.addEventListener("beforeunload", function(e){
   if (window.__hasContent && window.__hasContent()){
     e.preventDefault();
-    e.returnValue = "名单里还有内容。要离开这场梦么？";
+    e.returnValue = "梦境未散，当真要醒么？\nThe dream is not yet over — will you wake?";
     return e.returnValue;
   }
 });
