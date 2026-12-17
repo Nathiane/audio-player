@@ -217,6 +217,29 @@ input[type=range]:disabled{cursor:not-allowed}
   font-family:Georgia,"Times New Roman",serif;font-style:italic}
 .foot .orn{max-width:190px;margin:0 auto 14px;opacity:.75}
 
+/* ============ 纱幕（全局锁定） ============ */
+#uiLock{position:fixed;left:24px;bottom:28px;z-index:61;
+  width:50px;height:50px;min-width:50px;padding:0;border-radius:50%;
+  display:none;align-items:center;justify-content:center;
+  background:#fff;color:var(--rose-deep);border:1.5px solid var(--line);
+  box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--lilac-soft),
+             0 8px 24px rgba(201,182,228,.4);transition:transform .15s}
+#uiLock.show{display:flex}
+#uiLock:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+
+#veil{position:fixed;inset:0;z-index:9800;display:flex;
+  align-items:center;justify-content:center;padding:24px;text-align:center;
+  background:linear-gradient(165deg,#f3e6f7 0%,#fdfbff 52%,#fdeef4 100%);
+  opacity:0;pointer-events:none;transition:opacity .35s ease}
+#veil.on{opacity:1;pointer-events:auto}
+.veil-inner{max-width:420px}
+.veil-orn{color:var(--lilac);margin-bottom:18px}
+.veil-q{font-family:Georgia,"Times New Roman",serif;font-style:italic;
+  font-size:15px;color:var(--rose-deep);letter-spacing:.5px;margin-bottom:6px}
+.veil-t{font-size:15px;font-weight:700;color:var(--plum);letter-spacing:1px}
+.veil-s{font-size:12px;color:#b3a3c0;margin:12px 0 22px;
+  letter-spacing:.5px;line-height:1.9}
+
 /* ============ 回到顶部 ============ */
 #top{position:fixed;right:24px;bottom:28px;z-index:60;
   width:50px;height:50px;min-width:50px;padding:0;border-radius:50%;border:none;
@@ -374,6 +397,7 @@ input[type=range]:disabled{cursor:not-allowed}
   .vrow .vvo{flex:1;width:auto}
 
   #top{right:16px;bottom:18px;width:46px;height:46px;min-width:46px}
+  #uiLock{left:16px;bottom:18px;width:46px;height:46px;min-width:46px}
   .gate-card{padding:26px 20px 20px}
   .gate-card h2{font-size:18px}
   .thanks-cn{font-size:30px;letter-spacing:8px}
@@ -688,6 +712,32 @@ The written charm appears here."></textarea>
               fill="currentColor"/></svg>
       <span></span></div>
     Titania
+  </div>
+</div>
+
+<button id="uiLock" title="纱幕 · Draw the veil">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <path d="M4 4.5h16v6.5c0 5-3.6 8.5-8 8.5s-8-3.5-8-8.5z" stroke="currentColor"
+          stroke-width="1.7" fill="none" stroke-linejoin="round"/>
+    <path d="M8.6 8.6c1.6 1 4.2 1 5.8 0M12 13.4v2.6" stroke="currentColor"
+          stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<div id="veil">
+  <div class="veil-inner">
+    <div class="veil-orn">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+        <path d="M12 2.5l1.8 7.7 7.7 1.8-7.7 1.8L12 21.5l-1.8-7.7L2.5 12l7.7-1.8z"
+              fill="currentColor"/></svg>
+    </div>
+    <div class="veil-q">The veil is drawn.</div>
+    <div class="veil-t">纱幕垂下，名单暂不示人。</div>
+    <div class="veil-s">
+      音声未歇，只是不再外露。<br>
+      Touch below to lift the veil.
+    </div>
+    <button id="veilOpen" title="Lift the veil">掀开纱幕</button>
   </div>
 </div>
 
